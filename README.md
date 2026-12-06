@@ -1,6 +1,49 @@
+<div align="center">
+
+<img src="public/avatar.svg" alt="" width="88">
+
 # portfolio-cd
 
+**Meu portfólio: [cauadiorio.vercel.app](https://cauadiorio.vercel.app)**
+
+Next.js 16 · React 19 · Tailwind CSS v4 · português e inglês · tema claro e escuro · conteúdo que vem do GitHub
+
+[Ver no ar](https://cauadiorio.vercel.app) · [Como funciona](#como-funciona) · [Rodando](#rodando) · [Design](DESIGN.md)
+
+**Português (Brasil)** · [English](README.en.md)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-pt-home-light.webp">
+  <img src=".github/assets/portfolio-pt-home-dark.webp" alt="Home do portfólio: avatar, bio, links para CV, e-mail, LinkedIn e GitHub, e a experiência na Loopscape" width="100%">
+</picture>
+
+</div>
+
+<br>
+
 Portfólio pessoal do Cauã Diório ([@di0rio](https://github.com/di0rio)), desenvolvedor front-end. Bilíngue (pt/en), tema claro/escuro e conteúdo que se atualiza sozinho a partir do GitHub.
+
+## Visão geral
+
+### 1. Navega como um terminal
+
+**Ctrl+K** (⌘K no Mac) abre a paleta de comandos com páginas, posts e ações. Digitar `cd blog` ou `cd lab` em qualquer lugar da página também navega.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-pt-palette-light.webp">
+  <img src=".github/assets/portfolio-pt-palette-dark.webp" alt="Paleta de comandos aberta na home, com as páginas e os estudos de caso dos projetos" width="100%">
+</picture>
+
+### 2. O lab
+
+Demos interativas de componentes e animações. O código embaixo de cada uma é o painel de controle: dá pra arrastar os números e copiar o que gostar.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-pt-lab-light.webp">
+  <img src=".github/assets/portfolio-pt-lab-dark.webp" alt="Página do lab com a lista de experimentos e o primeiro deles, o avatar como brinquedo, com a conquista desbloqueada ao entrar" width="100%">
+</picture>
 
 ## Como funciona
 

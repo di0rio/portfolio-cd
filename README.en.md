@@ -1,6 +1,49 @@
+<div align="center">
+
+<img src="public/avatar.svg" alt="" width="88">
+
 # portfolio-cd
 
+**My portfolio: [cauadiorio.vercel.app](https://cauadiorio.vercel.app/en)**
+
+Next.js 16 · React 19 · Tailwind CSS v4 · Portuguese and English · light and dark themes · content that comes from GitHub
+
+[Live site](https://cauadiorio.vercel.app/en) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Design](DESIGN.md)
+
+[Português (Brasil)](README.md) · **English**
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-en-home-light.webp">
+  <img src=".github/assets/portfolio-en-home-dark.webp" alt="The portfolio home: avatar, bio, links to the CV, email, LinkedIn and GitHub, and the work at Loopscape" width="100%">
+</picture>
+
+</div>
+
+<br>
+
 Cauã Diório's personal portfolio ([@di0rio](https://github.com/di0rio)), built with a focus on front-end development. Available in Portuguese and English, with light and dark themes and content that updates automatically from GitHub.
+
+## Overview
+
+### 1. Browse it like a terminal
+
+**Ctrl+K** (⌘K on Mac) opens the command palette with pages, posts and actions. Typing `cd blog` or `cd lab` anywhere on the page navigates too.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-en-palette-light.webp">
+  <img src=".github/assets/portfolio-en-palette-dark.webp" alt="The command palette open on the home page, listing the pages and the project case studies" width="100%">
+</picture>
+
+### 2. The lab
+
+Interactive demos of components and animations. The code under each one is its control panel: drag the numbers to change them and copy the ones you like.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/portfolio-en-lab-light.webp">
+  <img src=".github/assets/portfolio-en-lab-dark.webp" alt="The lab page with the list of experiments and the first one, the avatar as a toy, with the achievement unlocked on the first visit" width="100%">
+</picture>
 
 ## How it works
 
