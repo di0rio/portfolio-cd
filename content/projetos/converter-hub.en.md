@@ -2,7 +2,7 @@
 
 converter-hub is a bunch of tools for converting spreadsheets, databases, data, text and images **right in your browser**. Your files never hit a server: the app’s own security policy blocks any attempt to send them outside the tab.
 
-[see it live](https://convert-hub-web.vercel.app) · [code](https://github.com/di0rio/Converter-Hub)
+[see it live](https://converterhub.di0rio.dev) · [code](https://github.com/di0rio/Converter-Hub)
 
 ## the problem
 

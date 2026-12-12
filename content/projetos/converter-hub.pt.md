@@ -2,7 +2,7 @@
 
 O converter-hub junta ferramentas pra converter planilha, banco, dado, texto e imagem **direto no navegador**. Seu arquivo não vai pra servidor nenhum: uma política de segurança do próprio app bloqueia qualquer tentativa de mandar ele pra fora da aba.
 
-[ver no ar](https://convert-hub-web.vercel.app) · [código](https://github.com/di0rio/Converter-Hub)
+[ver no ar](https://converterhub.di0rio.dev) · [código](https://github.com/di0rio/Converter-Hub)
 
 ## o problema
 

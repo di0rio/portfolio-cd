@@ -20,6 +20,6 @@
 		"hooks": "@/hooks"
 	},
 	"registries": {
-		"@cd": "https://cd-ui.vercel.app/r/{name}.json"
+		"@cd": "https://cd-ui.di0rio.dev/r/{name}.json"
 	}
 }
