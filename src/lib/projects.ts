@@ -28,7 +28,7 @@ export const projects: readonly Project[] = [
 			"shadcn registry",
 			"Zod",
 		],
-		live: "https://cd-ui.vercel.app",
+		live: "https://cd-ui.di0rio.dev",
 		repo: "https://github.com/di0rio/cd-ui",
 	},
 	{
@@ -36,7 +36,7 @@ export const projects: readonly Project[] = [
 		name: "converter-hub",
 		key: "converter",
 		stack: ["TypeScript", "SQLite (WebAssembly)", "Vitest"],
-		live: "https://convert-hub-web.vercel.app",
+		live: "https://converterhub.di0rio.dev",
 		repo: "https://github.com/di0rio/Converter-Hub",
 	},
 	{

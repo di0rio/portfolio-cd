@@ -4,11 +4,11 @@
 
 # portfolio-cd
 
-**Meu portfólio: [cauadiorio.vercel.app](https://cauadiorio.vercel.app)**
+**Meu portfólio: [di0rio.dev](https://di0rio.dev)**
 
 Next.js 16 · React 19 · Tailwind CSS v4 · português e inglês · tema claro e escuro · conteúdo que vem do GitHub
 
-[Ver no ar](https://cauadiorio.vercel.app) · [Como funciona](#como-funciona) · [Rodando](#rodando) · [Design](DESIGN.md)
+[Ver no ar](https://di0rio.dev) · [Como funciona](#como-funciona) · [Rodando](#rodando) · [Design](DESIGN.md)
 
 **Português (Brasil)** · [English](README.en.md)
 

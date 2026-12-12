@@ -89,7 +89,7 @@ export function CommandPaletteDialog({
 				{
 					id: "skills",
 					label: copy.skills,
-					hint: "cd-skills.vercel.app",
+					hint: "cd-skills.di0rio.dev",
 					run: () => window.open(skillsSiteUrl(locale), "_blank", "noopener"),
 				},
 				page("conquistas", copy.conquistas, "/conquistas"),

@@ -4,11 +4,11 @@
 
 # portfolio-cd
 
-**My portfolio: [cauadiorio.vercel.app](https://cauadiorio.vercel.app/en)**
+**My portfolio: [di0rio.dev](https://di0rio.dev/en)**
 
 Next.js 16 · React 19 · Tailwind CSS v4 · Portuguese and English · light and dark themes · content that comes from GitHub
 
-[Live site](https://cauadiorio.vercel.app/en) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Design](DESIGN.md)
+[Live site](https://di0rio.dev/en) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Design](DESIGN.md)
 
 [Português (Brasil)](README.md) · **English**
 

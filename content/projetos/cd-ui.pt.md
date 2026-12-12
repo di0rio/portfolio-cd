@@ -2,7 +2,7 @@
 
 O cd/ui junta 32 componentes React e 15 blocos (telas prontas), tudo em Base UI + Tailwind v4, num **registry do shadcn**. Você instala o código direto no seu projeto e mexe como quiser. O build mede o tamanho de cada componente em gzip; hoje a média fica em uns 695 B.
 
-[docs](https://cd-ui.vercel.app/docs) · [blocos](https://cd-ui.vercel.app/blocks) · [performance](https://cd-ui.vercel.app/docs/performance) · [código](https://github.com/di0rio/cd-ui)
+[docs](https://cd-ui.di0rio.dev/docs) · [blocos](https://cd-ui.di0rio.dev/blocks) · [performance](https://cd-ui.di0rio.dev/docs/performance) · [código](https://github.com/di0rio/cd-ui)
 
 ## o problema
 
@@ -39,13 +39,13 @@ não precisa de `shadcn init`. você cria um `components.json` mínimo:
 e um comando só instala o tema, o `utils` e todos os componentes:
 
 ```bash
-npx shadcn@latest add https://cd-ui.vercel.app/r/all.json
+npx shadcn@latest add https://cd-ui.di0rio.dev/r/all.json
 ```
 
 os blocos têm o `all-blocks.json`. dá pra instalar um item avulso também, pela URL ou registrando o namespace no `components.json`:
 
 ```json
-{ "registries": { "@cd": "https://cd-ui.vercel.app/r/{name}.json" } }
+{ "registries": { "@cd": "https://cd-ui.di0rio.dev/r/{name}.json" } }
 ```
 
 ```bash
@@ -63,7 +63,7 @@ cada componente tem a sua página, com preview, código, API, teclas e notas de 
 além dos componentes, o cd/ui tem 15 blocos: telas inteiras prontas (5 de autenticação, 7 de marketing e 3 de app, tipo login, hero, preços, FAQ e configurações), montadas só com os componentes da biblioteca. um bloco instala com um comando e já leva junto os componentes que usa:
 
 ```bash
-npx shadcn@latest add https://cd-ui.vercel.app/r/login-01.json
+npx shadcn@latest add https://cd-ui.di0rio.dev/r/login-01.json
 ```
 
 a página de cada bloco mostra o preview em desktop, tablet e celular, o código, e abre em tela cheia. as docs e os blocos tão em português e em inglês.
