@@ -51,6 +51,18 @@ export default {
 			pt: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
 			en: "Reads server logs and flags what looks like an attack. It's where I study security.",
 		},
+		facet: {
+			pt: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+			en: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+		},
+		bruinar: {
+			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+			en: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+		},
+		visual: {
+			pt: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+			en: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
+		},
 		hub: {
 			pt: "A ferramenta que eu uso pra trazer os dados de uma clínica de outro sistema pra Loopvet, conferindo tudo antes de importar.",
 			en: "The tool I use to bring a clinic's data from another system into Loopvet, checking everything before it imports.",
@@ -76,6 +88,18 @@ export default {
 			sentinel: {
 				pt: "mil tentativas de login viram um alerta só",
 				en: "a thousand login attempts become a single alert",
+			},
+			facet: {
+				pt: "~1.900 tokens de contexto fixo no Chat, contra ~61.500 no terminal",
+				en: "~1,900 fixed context tokens in Chat, vs ~61,500 in the terminal",
+			},
+			bruinar: {
+				pt: "sem servidor: roda no seu Actions, com o seu plano do Claude",
+				en: "no server: runs in your Actions, on your Claude plan",
+			},
+			visual: {
+				pt: "5 mascotes, todos legíveis em 32 px",
+				en: "5 mascots, all readable at 32 px",
 			},
 			hub: {
 				pt: "de 1 pra até 10 clínicas migradas por dia, em teste",

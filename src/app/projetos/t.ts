@@ -48,6 +48,27 @@ export default {
 		},
 	},
 
+	facet: {
+		intro: {
+			pt: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+			en: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+		},
+	},
+
+	bruinar: {
+		intro: {
+			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+			en: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+		},
+	},
+
+	visual: {
+		intro: {
+			pt: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+			en: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
+		},
+	},
+
 	hub: {
 		intro: {
 			pt: "O que eu uso pra trazer os dados de uma clínica pra Loopvet. Antes de importar, ele mostra o que ia acontecer sem mexer em nada.",
