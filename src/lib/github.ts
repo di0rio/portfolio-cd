@@ -76,10 +76,6 @@ export async function getBlogRepos(): Promise<Repo[]> {
 		.map((r) => ({ ...r, homepage: httpUrl(r.homepage) }));
 }
 
-export async function getBlogRepo(name: string): Promise<Repo | undefined> {
-	return (await getBlogRepos()).find((r) => r.name === name);
-}
-
 async function getRaw(repo: string, path: string): Promise<string | null> {
 	try {
 		const res = await fetch(
