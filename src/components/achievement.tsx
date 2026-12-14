@@ -42,7 +42,12 @@ export function Achievement({
 			circle.current?.animate(
 				[
 					{ transform: "scale(0.5)", opacity: 0, offset: 0, easing: ease },
-					{ transform: "scale(1.12)", opacity: 1, offset: at(180), easing: ease },
+					{
+						transform: "scale(1.12)",
+						opacity: 1,
+						offset: at(180),
+						easing: ease,
+					},
 					{ transform: "scale(1)", opacity: 1, offset: at(280) },
 					{ transform: "scale(1)", opacity: 1, offset: at(4350), easing: ease },
 					{ transform: "scale(0.5)", opacity: 0, offset: 1 },
