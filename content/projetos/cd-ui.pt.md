@@ -1,6 +1,6 @@
 ## tl;dr
 
-O cd/ui junta 32 componentes React e 15 blocos (telas prontas), tudo em Base UI + Tailwind v4, num **registry do shadcn**. Você instala o código direto no seu projeto e mexe como quiser. O build mede o tamanho de cada componente em gzip; hoje a média fica em uns 695 B.
+O cd/ui junta 35 componentes React e 15 blocos (telas prontas), tudo em Base UI + Tailwind v4, num **registry do shadcn**. Você instala o código direto no seu projeto e mexe como quiser. O build mede o tamanho de cada componente em gzip; hoje a média fica em uns 1 kB.
 
 [docs](https://cd-ui.di0rio.dev/docs) · [blocos](https://cd-ui.di0rio.dev/blocks) · [performance](https://cd-ui.di0rio.dev/docs/performance) · [código](https://github.com/di0rio/cd-ui)
 
@@ -54,7 +54,7 @@ npx shadcn@latest add @cd/button @cd/dialog
 
 as dependências (Base UI, e Zod quando precisa) e os outros componentes que ele usa vêm junto. e a home já mostra a ideia do projeto.
 
-![home do cd/ui: o prompt mostra a rota atual, Ctrl K abre a busca e a média de 695 B em gzip é medida no build](/projects/cd-ui-home.webp)
+![home do cd/ui: o prompt mostra a rota atual, Ctrl K abre a busca e a média de 1 kB em gzip é medida no build](/projects/cd-ui-home.webp)
 
 cada componente tem a sua página, com preview, código, API, teclas e notas de acessibilidade. o selo de tamanho e o selo client/server saem da medição do build.
 
@@ -134,44 +134,47 @@ o mesmo script marca cada componente como client ou servidor, só olhando se o a
 client: /^["']use client["']/.test(source),
 ```
 
-os números do site saem dessa medição. os 32 componentes, do menor pro maior:
+os números do site saem dessa medição. os 35 componentes, do menor pro maior:
 
 | componente | gzip | roda onde |
 | --- | --- | --- |
 | skeleton | 234 B | servidor |
 | kbd | 282 B | servidor |
 | separator | 284 B | servidor |
-| card | 377 B | servidor |
 | avatar | 383 B | client |
 | spinner | 398 B | servidor |
-| textarea | 451 B | client |
 | field | 451 B | client |
-| badge | 453 B | servidor |
+| textarea | 451 B | client |
 | progress | 465 B | client |
 | popover | 478 B | client |
 | radio-group | 522 B | client |
 | input | 525 B | client |
 | otp-input | 539 B | client |
 | form | 553 B | client |
-| auth-shell | 573 B | servidor |
 | tabs | 613 B | client |
+| card | 645 B | servidor |
 | switch | 660 B | client |
 | slider | 667 B | client |
 | checkbox | 688 B | client |
-| alert | 776 B | servidor |
+| badge | 709 B | servidor |
 | tooltip | 794 B | client |
-| pricing-toggle | 885 B | client |
+| auth-shell | 831 B | servidor |
 | dialog | 898 B | client |
-| accordion | 912 B | client |
-| table | 930 B | servidor |
-| dropdown-menu | 1,0 kB | client |
+| accordion | 921 B | client |
 | logo | 1,1 kB | client |
-| button | 1,2 kB | client |
+| pricing-toggle | 1,1 kB | client |
 | select | 1,2 kB | client |
+| confetti | 1,3 kB | client |
 | toast | 1,3 kB | client |
-| password-input | 1,7 kB | client |
+| button | 1,4 kB | client |
+| alert | 1,5 kB | client |
+| table | 1,5 kB | servidor |
+| avatar-button | 1,8 kB | client |
+| password-input | 1,9 kB | client |
+| dropdown-menu | 2,2 kB | client |
+| data-table | 6,8 kB | client |
 
-média de uns 695 B. 9 dos 32 (alert, auth-shell, badge, card, kbd, separator, skeleton, spinner e table) não mandam JS nenhum.
+média de uns 1,0 kB. 8 dos 35 (auth-shell, badge, card, kbd, separator, skeleton, spinner e table) não mandam JS nenhum.
 
 ### formulário com Zod sem carregar o Zod inteiro
 
@@ -231,6 +234,6 @@ const schema = z.object({
 
 ## status e próximos passos
 
-o cd/ui tá na v0.2, com 32 componentes, 15 blocos, tema claro e escuro e o site de docs no ar, em português e inglês. é open source: licença MIT, guia de contribuição e CI rodando lint, tipos e build em todo pull request. sendo honesto sobre a medição: ela conta o código do cd/ui, não o Base UI nem o Zod que vêm junto.
+o cd/ui tá na v0.2, com 35 componentes, 15 blocos, tema claro e escuro e o site de docs no ar, em português e inglês. é open source: licença MIT, guia de contribuição e CI rodando lint, tipos e build em todo pull request. sendo honesto sobre a medição: ela conta o código do cd/ui, não o Base UI nem o Zod que vêm junto.
 
 pra adicionar um componente o caminho é curto: o arquivo em `src/registry/cd/ui`, a entrada no catálogo, os exemplos e a documentação, e o `bun run registry:build` gera o resto.

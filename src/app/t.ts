@@ -55,8 +55,8 @@ export default {
 		// Um número por projeto, tirado do estudo de caso (home e /projetos).
 		metric: {
 			cdui: {
-				pt: "32 componentes e 15 blocos, ~695 B em gzip em média",
-				en: "32 components and 15 blocks, ~695 B gzipped on average",
+				pt: "35 componentes e 15 blocos, ~1 kB em gzip em média",
+				en: "35 components and 15 blocks, ~1 kB gzipped on average",
 			},
 			converter: {
 				pt: "nenhum arquivo sai do navegador",
@@ -100,10 +100,11 @@ export default {
 		learning: { pt: "estudando", en: "learning" },
 	},
 	error: {
-		title: { pt: "algo deu errado.", en: "something went wrong." },
+		// Vale pra qualquer falha de página (error.tsx e global-error.tsx), não só pro GitHub fora do ar.
+		title: { pt: "essa página não carregou.", en: "this page didn't load." },
 		body: {
-			pt: "Não rolou carregar os dados do GitHub agora. Tenta de novo daqui a pouco.",
-			en: "I couldn’t load GitHub data just now. Give it another try in a bit.",
+			pt: "Pode ser o GitHub fora do ar ou uma falha minha. Tenta de novo daqui a pouco.",
+			en: "GitHub might be down, or something broke on my end. Give it another try in a bit.",
 		},
 		retry: { pt: "tentar de novo", en: "try again" },
 	},
@@ -116,7 +117,7 @@ export default {
 	},
 	writing: {
 		title: { pt: "escrita", en: "writing" },
-		all: { pt: "ver todos", en: "see all" },
+		all: { pt: "ver todos os posts", en: "see all posts" },
 	},
 	notFound: {
 		path: { pt: "pagina-que-nao-existe", en: "page-that-doesnt-exist" },

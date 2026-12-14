@@ -11,7 +11,7 @@ converting a file usually means uploading it to some random site. if it's a cust
 what I wanted:
 
 - convert **without uploads** and without a server to maintain;
-- handle the really annoying formats (dumps from 24 SQL engines, SQLite databases with WAL, Firebird files, SQL Server backups);
+- handle the really annoying formats (dumps from 24 SQL engines, SQLite databases with WAL, Firebird files, SQL Server backups, dBase and FoxPro tables);
 - fail loud and clear when the file doesn't fit, instead of handing back something broken.
 
 ## the idea
@@ -33,7 +33,7 @@ there are six tools, each with its own route:
 | tool | route | reads | writes |
 | --- | --- | --- | --- |
 | spreadsheets | `/spreadsheet` | XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV | XLSX, CSV, JSON, Markdown, SQL |
-| SQL | `/sql` | dumps from 24 engines, SQLite databases (with WAL), Firebird 2.x to 5 files and gbak backups, SQL Server backups | SQL, CSV, XLSX, JSON, JSON Lines, Markdown |
+| SQL | `/sql` | dumps from 24 engines, SQLite databases (with WAL), Firebird 2.x to 5 files and gbak backups, SQL Server backups, dBase and FoxPro tables with their memo files | SQL, CSV, XLSX, JSON, JSON Lines, Markdown |
 | data | `/data` | CSV, TSV, JSON, JSON Lines, YAML, XML | CSV, TSV, JSON, JSON Lines, YAML, Markdown, SQL, XLSX |
 | markdown | `/markdown` | Markdown, HTML | HTML, Markdown |
 | JSON to TypeScript | `/json-to-typescript` | JSON | TypeScript |

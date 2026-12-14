@@ -86,14 +86,11 @@ export default {
 		email: { pt: "e-mail", en: "email" },
 		topic: { pt: "o que você precisa", en: "what you need" },
 		message: { pt: "mensagem", en: "message" },
-		namePlaceholder: {
-			pt: "como posso te chamar?",
-			en: "what should I call you?",
-		},
+		namePlaceholder: { pt: "Ana Lima", en: "Alex Morgan" },
 		emailPlaceholder: { pt: "voce@empresa.com", en: "you@company.com" },
 		placeholder: {
-			pt: "Qual a ideia do projeto? Pra quando você precisa? Se tiver referência ou link, manda junto.",
-			en: "What's the project about? When do you need it? If you have references or links, send them along.",
+			pt: "Ex.: preciso de uma landing page pro lançamento do app em março. O layout tá no Figma.",
+			en: "E.g. I need a landing page for our app launch in March. The layout is in Figma.",
 		},
 		send: { pt: "enviar", en: "send" },
 		hint: {
@@ -102,8 +99,8 @@ export default {
 		},
 		errName: { pt: "Informe seu nome.", en: "Enter your name." },
 		errEmail: {
-			pt: "Informe um e-mail válido.",
-			en: "Enter a valid email address.",
+			pt: "Digite um e-mail no formato voce@empresa.com.",
+			en: "Enter an email like you@company.com.",
 		},
 		errMessage: {
 			pt: "Conta um pouco mais (pelo menos 20 caracteres).",

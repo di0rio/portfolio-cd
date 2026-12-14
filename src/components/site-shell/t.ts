@@ -38,7 +38,10 @@ export default {
 			pt: "buscar ou digitar um comando…",
 			en: "search or type a command…",
 		},
-		empty: { pt: "nada por aqui.", en: "nothing here." },
+		empty: {
+			pt: "nada encontrado. tenta outra palavra.",
+			en: "nothing found. try another word.",
+		},
 		close: { pt: "Fechar", en: "Close" },
 		navigate: { pt: "navegar", en: "navigate" },
 		select: { pt: "abrir", en: "open" },

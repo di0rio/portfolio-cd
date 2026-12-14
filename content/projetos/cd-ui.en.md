@@ -1,6 +1,6 @@
 ## tl;dr
 
-cd/ui is 32 React components and 15 blocks (ready-made screens), all on Base UI + Tailwind v4, as a **shadcn registry**. You drop the code straight into your project and tweak it however you want. Every build measures each component’s gzip size; right now the average is about 695 B.
+cd/ui is 35 React components and 15 blocks (ready-made screens), all on Base UI + Tailwind v4, as a **shadcn registry**. You drop the code straight into your project and tweak it however you want. Every build measures each component’s gzip size; right now the average is about 1 kB.
 
 [docs](https://cd-ui.di0rio.dev/docs) · [blocks](https://cd-ui.di0rio.dev/blocks) · [performance](https://cd-ui.di0rio.dev/docs/performance) · [code](https://github.com/di0rio/cd-ui)
 
@@ -54,7 +54,7 @@ npx shadcn@latest add @cd/button @cd/dialog
 
 the dependencies (Base UI, and Zod when needed) and any other components it uses come along for the ride. and the home page already gets the idea across.
 
-![cd/ui home: the prompt shows the current route, Ctrl K opens search and the 695 B gzip average is measured at build time](/projects/cd-ui-home.webp)
+![cd/ui home: the prompt shows the current route, Ctrl K opens search and the 1 kB gzip average is measured at build time](/projects/cd-ui-home.webp)
 
 every component has its own page, with preview, code, API, keys and accessibility notes. the size badge and the client/server badge come from the build measurement.
 
@@ -134,44 +134,47 @@ the same script flags each component as client or server just by checking whethe
 client: /^["']use client["']/.test(source),
 ```
 
-the numbers on the site come from that measurement. all 32 components, smallest to largest:
+the numbers on the site come from that measurement. all 35 components, smallest to largest:
 
 | component | gzip | runs on |
 | --- | --- | --- |
 | skeleton | 234 B | server |
 | kbd | 282 B | server |
 | separator | 284 B | server |
-| card | 377 B | server |
 | avatar | 383 B | client |
 | spinner | 398 B | server |
-| textarea | 451 B | client |
 | field | 451 B | client |
-| badge | 453 B | server |
+| textarea | 451 B | client |
 | progress | 465 B | client |
 | popover | 478 B | client |
 | radio-group | 522 B | client |
 | input | 525 B | client |
 | otp-input | 539 B | client |
 | form | 553 B | client |
-| auth-shell | 573 B | server |
 | tabs | 613 B | client |
+| card | 645 B | server |
 | switch | 660 B | client |
 | slider | 667 B | client |
 | checkbox | 688 B | client |
-| alert | 776 B | server |
+| badge | 709 B | server |
 | tooltip | 794 B | client |
-| pricing-toggle | 885 B | client |
+| auth-shell | 831 B | server |
 | dialog | 898 B | client |
-| accordion | 912 B | client |
-| table | 930 B | server |
-| dropdown-menu | 1.0 kB | client |
+| accordion | 921 B | client |
 | logo | 1.1 kB | client |
-| button | 1.2 kB | client |
+| pricing-toggle | 1.1 kB | client |
 | select | 1.2 kB | client |
+| confetti | 1.3 kB | client |
 | toast | 1.3 kB | client |
-| password-input | 1.7 kB | client |
+| button | 1.4 kB | client |
+| alert | 1.5 kB | client |
+| table | 1.5 kB | server |
+| avatar-button | 1.8 kB | client |
+| password-input | 1.9 kB | client |
+| dropdown-menu | 2.2 kB | client |
+| data-table | 6.8 kB | client |
 
-average of about 695 B. 9 of the 32 (alert, auth-shell, badge, card, kbd, separator, skeleton, spinner and table) ship no JS.
+average of about 1.0 kB. 8 of the 35 (auth-shell, badge, card, kbd, separator, skeleton, spinner and table) ship no JS.
 
 ### Zod forms without loading all of Zod
 
@@ -231,6 +234,6 @@ const schema = z.object({
 
 ## status and next steps
 
-cd/ui is at v0.2, with 32 components, 15 blocks, light and dark themes and the docs site live, in Portuguese and English. it's open source: MIT license, a contributing guide and CI that runs lint, types and build on every pull request. to be upfront about the measurement: it counts cd/ui's code, not the Base UI or Zod that come with it.
+cd/ui is at v0.2, with 35 components, 15 blocks, light and dark themes and the docs site live, in Portuguese and English. it's open source: MIT license, a contributing guide and CI that runs lint, types and build on every pull request. to be upfront about the measurement: it counts cd/ui's code, not the Base UI or Zod that come with it.
 
 adding a component is quick: the file in `src/registry/cd/ui`, the catalog entry, the examples and the docs, and `bun run registry:build` generates the rest.
