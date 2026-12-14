@@ -29,6 +29,18 @@ export default {
 			pt: "Motor de detecção de ataques em Go, com regras YAML testadas contra logs de sshd e nginx.",
 			en: "Attack detection engine in Go, with YAML rules tested against sshd and nginx logs.",
 		},
+		facet: {
+			pt: "Cliente desktop em Rust (Tauri) que roda as CLIs oficiais de seis agentes de IA numa interface só, sem chamar as APIs dos modelos.",
+			en: "Rust (Tauri) desktop client that runs six AI agents' official CLIs in one interface, without calling the model APIs.",
+		},
+		bruinar: {
+			pt: "GitHub App que revisa pull requests com o Claude Code no GitHub Actions do próprio repositório; cada achado precisa de um caso concreto.",
+			en: "GitHub App that reviews pull requests with Claude Code in the repository's own GitHub Actions; every finding needs a concrete case.",
+		},
+		visual: {
+			pt: "Identidade visual gerada em código: avatar e mascotes em SVG a partir de scripts Python.",
+			en: "Visual identity generated in code: avatar and mascots as SVG from Python scripts.",
+		},
 		hub: {
 			pt: "Projeto pessoal pra trazer os dados de clínicas pra Loopvet, conferindo tudo antes de importar.",
 			en: "Personal project for bringing clinic data into Loopvet, checking everything before it imports.",
