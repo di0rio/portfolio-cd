@@ -13,7 +13,6 @@ export default {
 		pt: "não consegui falar com o github agora. tenta de novo daqui a pouco.",
 		en: "couldn't reach github right now. try again in a bit.",
 	},
-	updatedAgo: { pt: "atualizado {when}", en: "updated {when}" },
 	caseStudy: { pt: "estudo de caso", en: "case study" },
 	studyingTitle: { pt: "estudando", en: "studying" },
 	// atualizar à mão quando mudar

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
+import { IndexDate, IndexList } from "@/components/index-list";
 import { HoldToConfirm } from "@/components/lab/hold-to-confirm";
 import { ProjectMetric } from "@/components/project-metric";
 import { Section } from "@/components/section";
@@ -36,10 +37,6 @@ export default async function Home() {
 		getBlogPosts(locale).then((p) => p.slice(0, 3)),
 		getContributions(),
 	]);
-	const fmt = new Intl.DateTimeFormat(dateLocale, {
-		day: "numeric",
-		month: "short",
-	});
 	const place = `${site.location.city}, ${site.location.region}`.toLowerCase();
 
 	return (
@@ -271,24 +268,26 @@ export default async function Home() {
 					id="escrita"
 					title={copy.writing.title}
 				>
-					<ul className="flex flex-col gap-6">
+					{/* Só título e data, como uma linha de changelog: o resumo fica pro /blog. */}
+					<IndexList>
 						{posts.map((post) => (
 							<li key={post.slug}>
 								<Link
-									className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand"
+									className="group -mx-2 grid grid-cols-[5.75rem_1fr_auto] items-baseline gap-x-4 gap-y-0.5 max-sm:grid-cols-1 rounded-md px-2 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-brand"
 									href={localePath(locale, `/blog/${post.slug}`)}
 								>
-									{post.title}
+									<IndexDate date={post.date} />
+									<span className="min-w-0 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
+										{post.title}
+									</span>
+									<ArrowRightIcon
+										aria-hidden="true"
+										className="size-3.5 translate-y-0.5 text-muted-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 max-sm:hidden"
+									/>
 								</Link>
-								<p className="text-muted-foreground">
-									{post.description}{" "}
-									<time className="text-sm tabular-nums" dateTime={post.date}>
-										· {fmt.format(new Date(post.date))}
-									</time>
-								</p>
 							</li>
 						))}
-					</ul>
+					</IndexList>
 				</Section>
 			)}
 		</>

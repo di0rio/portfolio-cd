@@ -1,7 +1,9 @@
 import { ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, ViewTransition } from "react";
+import { IndexDate, IndexList } from "@/components/index-list";
 import { PageHeader } from "@/components/page-header";
 import { localePath } from "@/i18n/path";
 import { alternates, getT } from "@/i18n/server";
@@ -24,20 +26,26 @@ export default async function Blog() {
 	const { t, locale, dateLocale } = await getT();
 	const copy = t.app.blog;
 	const posts = await getBlogPosts(locale);
-	const fmt = new Intl.DateTimeFormat(dateLocale, {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-	});
 
 	return (
 		<>
-			<PageHeader intro={copy.intro} title={copy.title} />
+			{/* Como o changelog do Notion: o desenho ao lado do título, solto, sem moldura de adesivo. */}
+			<div className="relative">
+				<PageHeader intro={copy.intro} title={copy.title} />
+				<Image
+					alt=""
+					className="absolute top-0 right-0 size-18 -rotate-3 max-sm:hidden dark:invert"
+					height={72}
+					src="/avatar-cartoon.svg"
+					unoptimized
+					width={72}
+				/>
+			</div>
 
 			{posts.length === 0 ? (
 				<p className="text-muted-foreground">{copy.empty}</p>
 			) : (
-				<ul className="flex flex-col gap-1">
+				<IndexList>
 					{posts.map((post, i) => (
 						<li
 							className="rise"
@@ -45,19 +53,10 @@ export default async function Blog() {
 							style={{ "--i": Math.min(i, 8) } as CSSProperties}
 						>
 							<Link
-								className="group -mx-2 grid gap-x-6 gap-y-0.5 rounded-lg px-2 py-3 outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[7.5rem_1fr_auto]"
+								className="group -mx-2 grid grid-cols-[5.75rem_1fr_auto] items-baseline gap-x-4 gap-y-0.5 max-sm:grid-cols-1 rounded-md px-2 py-3 outline-none focus-visible:ring-2 focus-visible:ring-brand"
 								href={localePath(locale, `/blog/${post.slug}`)}
 							>
-								<span className="flex flex-wrap gap-x-2 whitespace-nowrap pt-0.5 text-muted-foreground text-sm tabular-nums sm:block">
-									<time dateTime={post.date}>
-										{fmt.format(new Date(post.date))}
-									</time>
-									{post.note && (
-										<span className="sm:block">
-											{readingTime(post.note.markdown, dateLocale)}
-										</span>
-									)}
-								</span>
+								<IndexDate date={post.date} />
 								<span className="min-w-0">
 									<span className="block">
 										<ViewTransition
@@ -65,14 +64,16 @@ export default async function Blog() {
 											name={`post-title-${post.slug}`}
 											share="morph"
 										>
-											<span className="font-medium text-base underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
+											<span className="font-medium underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
 												{post.title}
 											</span>
 										</ViewTransition>
 									</span>
-									{post.description && (
-										<span className="mt-0.5 block text-muted-foreground text-[14.5px]">
+									{(post.description || post.note) && (
+										<span className="mt-0.5 block text-muted-foreground text-sm">
 											{post.description}
+											{post.description && post.note && " · "}
+											{post.note && readingTime(post.note.markdown, dateLocale)}
 										</span>
 									)}
 									{post.topics.length > 0 && (
@@ -91,12 +92,12 @@ export default async function Blog() {
 								{/* Seta em coluna própria: no texto ela caía sozinha pra linha de baixo quando o título enchia a linha. */}
 								<ArrowRightIcon
 									aria-hidden="true"
-									className="mt-1.5 size-3.5 text-muted-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 max-sm:hidden"
+									className="size-3.5 translate-y-0.5 text-muted-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 max-sm:hidden"
 								/>
 							</Link>
 						</li>
 					))}
-				</ul>
+				</IndexList>
 			)}
 		</>
 	);
