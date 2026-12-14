@@ -142,7 +142,7 @@ export function Combine({
 					aria-disabled={!merged}
 					className={`flex h-12 w-52 items-center gap-2.5 rounded-lg pr-4 pl-0.5 text-left text-sm outline-none transition-[background-color,border-color,color,box-shadow,translate,scale] focus-visible:ring-2 focus-visible:ring-brand ${
 						merged
-							? `${cartoon} ${cartoonPress} bg-brand font-medium text-[#1c1c1c]`
+							? `${cartoon} ${cartoonPress} bg-card font-medium text-foreground`
 							: "border border-dashed text-muted-foreground duration-150 ease-out"
 					} ${near ? "border-brand ring-2 ring-brand" : ""}`}
 					onClick={() =>

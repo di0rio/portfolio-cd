@@ -95,7 +95,7 @@ export function PaletteBench({
 						<ul className="flex flex-col p-1.5">
 							{copy.rows.map((row, i) => (
 								<li
-									className={`rounded-md px-2 py-1 ${i === 0 ? "bg-brand text-[#1c1c1c]" : ""}`}
+									className={`rounded-md px-2 py-1 ${i === 0 ? "bg-brand text-brand-contrast" : ""}`}
 									key={row}
 								>
 									{row}
@@ -130,7 +130,7 @@ export function PaletteBench({
 					</button>
 					<button
 						aria-pressed={preload}
-						className={`h-11 rounded-md border px-4 font-mono text-[13px] outline-none transition-[background-color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-brand motion-safe:active:scale-[0.97] ${preload ? "bg-brand text-[#1c1c1c]" : "bg-card text-muted-foreground hover:bg-accent"}`}
+						className={`h-11 rounded-md border px-4 font-mono text-[13px] outline-none transition-[background-color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-brand motion-safe:active:scale-[0.97] ${preload ? "bg-brand text-brand-contrast" : "bg-card text-muted-foreground hover:bg-accent"}`}
 						onClick={() => {
 							knobs.set("preload", !preload);
 							close();

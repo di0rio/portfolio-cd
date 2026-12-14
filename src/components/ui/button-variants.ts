@@ -25,7 +25,8 @@ export const buttonVariants = cva(
 				// Tecla, igual ao Kbd: a borda de baixo é sombra (o layout não mexe) e some ao apertar.
 				key: "border-input bg-background font-mono shadow-[0_2px_0_0_var(--input)] hover:bg-accent motion-safe:active:translate-y-[2px] motion-safe:active:scale-100 motion-safe:active:shadow-none",
 				// Adesivo: contorno grosso, sombra dura que afunda ao apertar, um leve amasso e volta com mola (tokens em cartoon.ts).
-				cartoon: `${cartoon} ${cartoonPress} bg-brand font-bold text-brand-contrast hover:bg-brand/90`,
+				// Fundo de papel (card), não a marca: com a marca na cor da tinta, o recheio sumiria no contorno e na sombra.
+				cartoon: `${cartoon} ${cartoonPress} bg-card font-bold text-foreground hover:bg-accent`,
 			},
 			size: {
 				sm: "h-8 px-3 text-sm",

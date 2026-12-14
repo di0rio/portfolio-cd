@@ -256,7 +256,7 @@ export const translations = {
 				},
 				easing: {
 					title: "curva de easing",
-					desc: "arraste as bolinhas amarelas do gráfico. a bolinha de cima corre com a sua curva e a de baixo é linear, pra comparar. passar de 1 no eixo y é o que dá o efeito de mola.",
+					desc: "arraste as bolinhas do gráfico. a bolinha de cima corre com a sua curva e a de baixo é linear, pra comparar. passar de 1 no eixo y é o que dá o efeito de mola.",
 					teaches: "quase tudo na interface pede ease-out: começa rápido e chega devagar, então parece responder na hora.",
 				},
 				stagger: {
@@ -720,7 +720,7 @@ export const translations = {
 				},
 				easing: {
 					title: "easing curve",
-					desc: "drag the yellow dots on the graph. the top ball runs on your curve and the bottom one is linear, for comparison. going past 1 on the y axis is what gives the springy overshoot.",
+					desc: "drag the dots on the graph. the top ball runs on your curve and the bottom one is linear, for comparison. going past 1 on the y axis is what gives the springy overshoot.",
 					teaches: "almost everything in an interface wants ease-out: it starts fast and lands slow, so it feels instant.",
 				},
 				stagger: {

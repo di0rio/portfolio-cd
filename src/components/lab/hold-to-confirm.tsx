@@ -6,7 +6,7 @@ import { unlock } from "@/lib/achievements";
 type State = "idle" | "holding" | "done";
 
 /**
- * Segurar pra confirmar: uma camada amarela é revelada com `clip-path` em `ms` (1,6 s por padrão) linear enquanto segura
+ * Segurar pra confirmar: uma camada na cor da marca é revelada com `clip-path` em `ms` (1,6 s por padrão) linear enquanto segura
  * e volta em 200 ms ao soltar. Lento onde a pessoa decide, rápido onde o sistema responde.
  */
 export function HoldToConfirm({

@@ -103,15 +103,15 @@ export function Achievement({
 				ref={pill}
 			/>
 			<div
-				className="relative grid size-14 shrink-0 place-items-center rounded-full bg-brand text-[#1c1c1c] ring-4 ring-[#1c1c1c]"
+				className="relative grid size-14 shrink-0 place-items-center rounded-full bg-[#f5f5f5] text-[#1c1c1c] ring-4 ring-[#1c1c1c]"
 				ref={circle}
 			>
 				<TrophyIcon aria-hidden className="size-6" strokeWidth={2.25} />
 			</div>
 			<div className="relative whitespace-nowrap pr-7 pl-3.5" ref={text}>
-				<p className="text-[#f6f4ee]/70 text-[11px] leading-tight">{label}</p>
-				<p className="font-medium text-[#f6f4ee] text-sm leading-snug">
-					<span className="font-mono text-brand">10G</span> - {name}
+				<p className="text-[#f5f5f5]/70 text-[11px] leading-tight">{label}</p>
+				<p className="font-medium text-[#f5f5f5] text-sm leading-snug">
+					<span className="font-mono text-[#f5f5f5]">10G</span> - {name}
 				</p>
 			</div>
 		</div>

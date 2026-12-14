@@ -115,7 +115,7 @@ export function useSpring(
 	return spring.current;
 }
 
-/** O desenho do cauã como adesivo: bloco amarelo atrás, borda preta por cima (igual à home). */
+/** O desenho do cauã como adesivo: bloco na cor da marca atrás, borda preta por cima (igual à home). */
 export function AvatarSticker({
 	size,
 	shadow,
@@ -224,7 +224,7 @@ function useKnobState() {
 	return state;
 }
 
-/** Pisca o token em amarelo quando o valor muda por fora do arrasto (setas, -/+, reset, alças do gráfico). */
+/** Pisca o token na cor da marca quando o valor muda por fora do arrasto (setas, -/+, reset, alças do gráfico). */
 function useFlash(value: KnobValue, quiet: () => boolean) {
 	const ref = useRef<HTMLElement>(null);
 	const prev = useRef(value);
@@ -247,7 +247,7 @@ function useFlash(value: KnobValue, quiet: () => boolean) {
 
 /**
  * O painel da bancada é o próprio código: cada número dentro dele se arrasta, aceita setas e vira campo no duplo clique.
- * O ponto amarelo ao lado do nome do arquivo é o "não salvo" de editor: aparece quando algo saiu do padrão.
+ * O ponto ao lado do nome do arquivo é o "não salvo" de editor: aparece quando algo saiu do padrão.
  */
 export function Knobs({
 	file,
@@ -450,7 +450,7 @@ export function Knob({
 					className={cn(
 						"cursor-ew-resize touch-pan-y select-none rounded-sm px-1 py-1 tabular-nums underline decoration-dotted underline-offset-4 outline-none transition-colors duration-fast ease-out focus-visible:ring-2 focus-visible:ring-brand",
 						dragging
-							? "bg-brand text-[#1c1c1c] decoration-transparent"
+							? "bg-brand text-brand-contrast decoration-transparent"
 							: changed
 								? "text-brand-foreground decoration-brand hover:bg-brand/15"
 								: "text-foreground decoration-muted-foreground/60 hover:bg-accent",
