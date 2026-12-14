@@ -2,22 +2,20 @@
 name: cauã · portfolio-cd
 description: Personal portfolio of a front-end developer, a terminal you feel at home in.
 colors:
-  paper-cream: "#f6f4ee"
-  paper-cream-raised: "#fbfaf6"
+  paper: "#f5f5f5"
+  paper-raised: "#fafafa"
   graphite: "#1c1c1c"
-  graphite-raised: "#222220"
+  graphite-raised: "#222222"
   ink: "#262626"
   ink-muted: "#686868"
   chalk: "#f5f5f5"
   chalk-muted: "#818181"
-  cursor-yellow: "#ffd23f"
-  cursor-yellow-ink: "#7a5c00"
-  heat-empty-light: "#e6e3d9"
-  heat-empty-dark: "#2a2a27"
-  heat-1: "#f6e3a0"
-  heat-2: "#f2cf5e"
-  heat-3: "#e0b320"
-  heat-4: "#a98300"
+  heat-empty-light: "#e5e5e5"
+  heat-empty-dark: "#2a2a2a"
+  heat-1: "#c2c2c2"
+  heat-2: "#8f8f8f"
+  heat-3: "#5c5c5c"
+  heat-4: "#262626"
 typography:
   headline:
     fontFamily: "Ubuntu, sans-serif"
@@ -74,7 +72,7 @@ components:
     rounded: "{rounded.lg}"
     padding: "2px"
   post-card:
-    backgroundColor: "{colors.paper-cream}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
     padding: "16px 18px"
@@ -96,43 +94,48 @@ components:
 
 **Creative North Star: "O Terminal de Casa" (The Home Terminal)**
 
-The site is a terminal that feels like home. The `cd` monogram is both the owner's initials and the shell command, and that pun runs through the whole system: a prompt on the 404 page, a blinking yellow cursor, an easter egg that navigates when you type `cd ..`. It never becomes a costume, though. There is no green-on-black, no scanlines, no mono everywhere. The terminal shows up in the details while the page reads like a calm personal notebook.
+The site is a terminal that feels like home. The `cd` monogram is both the owner's initials and the shell command, and that pun runs through the whole system: a prompt on the 404 page, a blinking block cursor, an easter egg that navigates when you type `cd ..`. It never becomes a costume, though. There is no green-on-black, no scanlines, no mono everywhere. The terminal shows up in the details while the page reads like a calm personal notebook.
 
-Density is low on purpose. Everything lives in one centered 640px column, header and footer included, sections are separated by generous air, and almost everything is text, hairlines and a single warm accent. Personality lives in a few deliberate places: the illustrated avatar sticker and its speech bubble, the terminal prompt, the `cd ..` jokes. Everything else stays out of the way.
+Density is low on purpose. Everything lives in one centered 640px column, header and footer included, sections are separated by generous air, and almost everything is text, hairlines and ink. Personality lives in a few deliberate places: the illustrated avatar sticker and its speech bubble, the terminal prompt, the `cd ..` jokes. Everything else stays out of the way.
 
-Both themes are warm rather than pure: cream paper instead of white, graphite instead of black, and yellow as the light source in either theme.
+Both themes are black and white: light-gray paper instead of white, graphite instead of black, and no accent hue. What used to be the accent is now the ink itself (dark ink on paper, chalk on graphite), so emphasis comes from weight, underline, fill and motion, never from color.
 
 **Key Characteristics:**
 - Calm and spare: one column, lots of space, flat surfaces.
 - Playful in the details: avatar, `cd` jokes, blinking cursor, easter egg.
-- Warm neutrals (cream / graphite) with one yellow accent.
+- Grayscale only (paper / graphite, ink / chalk); no accent hue.
 - Lowercase voice in headings and UI copy.
 - Real data as decoration: the GitHub contribution graph is the visual centerpiece of the home page.
 
 ## Colors
 
-A warm two-theme neutral palette carrying one bright yellow accent that behaves like a cursor: small, bright, and always pointing at something.
+A two-theme grayscale palette. There is no accent hue: the "brand" color is the theme's own ink, so it inverts with the theme (dark on paper, light on graphite).
 
-### Primary
-- **Cursor Yellow** (`cursor-yellow`): the single accent, the same in both themes. Used for the avatar's offset shadow, link underlines on hover, focus rings, the blog bullet squares, the 404 cursor, text selection (at 45%) and the top of the contribution heat scale. Never used as a large fill.
-- **Cursor Yellow Ink** (`cursor-yellow-ink`): yellow darkened for legible text on cream. Light-theme link color. In dark theme, link text uses Cursor Yellow directly.
+### Ink (the accent role)
+- **Ink** (`ink`) / **Chalk** (`chalk`): primary text in light / dark, and also everything the old yellow did: the avatar's offset block, link text and hover underlines, focus rings, bullets, the 404 and header cursors, the reading-progress bar, the log dots, the hold-to-confirm fill. In code these stay the `--brand`, `--brand-foreground` and `--brand-contrast` tokens, defined once as `var(--foreground)` / `var(--foreground)` / `var(--background)` so they follow the theme without a `.dark` override.
+- **Selection** is ink at 16% (at 45% the selected text would disappear into it); the lab knob flash uses 18% for the same reason. In the lab, a knob changed from its default shows a solid underline instead of a dotted one.
 
 ### Neutral
-- **Paper Cream** (`paper-cream`): light-theme page background.
-- **Paper Cream Raised** (`paper-cream-raised`): light cards, popovers, code blocks.
+- **Paper** (`paper`): light-theme page background.
+- **Paper Raised** (`paper-raised`): light cards, popovers, code blocks.
 - **Graphite** (`graphite`): dark-theme page background.
 - **Graphite Raised** (`graphite-raised`): dark cards, popovers, code blocks.
-- **Ink** (`ink`) / **Chalk** (`chalk`): primary text in light / dark.
 - **Ink Muted** (`ink-muted`) / **Chalk Muted** (`chalk-muted`): secondary text, dates, metadata, nav links at rest.
-- **Hairline**: borders are black at 8% opacity on cream and white at 6% on graphite, never a solid gray.
+- **Hairline**: borders are black at 8% opacity on paper and white at 6% on graphite, never a solid gray.
 
 ### Heat scale
-- **Heat Empty** (`heat-empty-light` / `heat-empty-dark`) through **Heat 1-4** (`heat-1` … `heat-4`): the contribution graph ramp, from almost-background to full yellow. In dark theme, levels 1-3 are Cursor Yellow at 28%, 50% and 75% opacity and level 4 is solid Cursor Yellow.
+- **Heat Empty** (`heat-empty-light` / `heat-empty-dark`) through **Heat 1-4** (`heat-1` … `heat-4`): the contribution graph ramp, from almost-background to full ink. In dark theme, levels 1-3 are chalk at 22%, 45% and 70% opacity and level 4 is solid chalk. Confetti uses the same steps.
+
+### Always-dark surfaces
+- The achievement toast, OG images and the app icon are always graphite with chalk (`#f5f5f5`) as their "ink", whatever the theme.
+- Stickers (the speech bubble, the 404 label) are always white with black text and a black border: they are paper stuck on the page, not part of the theme.
 
 ### Named Rules
-**The Single Light Rule.** Yellow is the only chromatic color in the interface. If a second hue seems necessary, use weight, size or a hairline instead.
+**The No Hue Rule.** The interface is grayscale. If something needs to stand out, use weight, size, an underline, a fill in ink or a hairline, never a color. (Semantic status tokens from cd/ui, like destructive red for form errors, stay as they are.)
 
-**The Warm Neutral Rule.** Never pure `#ffffff` or `#000000` as a page surface. Backgrounds are cream or graphite.
+**The Paper Rule.** Never pure `#ffffff` or `#000000` as a page surface. Backgrounds are paper or graphite.
+
+**The Paper Fill Rule.** Cartoon pieces (thick ink outline plus hard ink shadow) are filled with `card`, not with the brand: with the brand equal to the ink, an ink fill melts into its own outline and shadow.
 
 ## Typography
 
@@ -174,15 +177,15 @@ A warm two-theme neutral palette carrying one bright yellow accent that behaves 
 
 ## Elevation & Depth
 
-Flat. Surfaces sit on the page with 1px hairlines and tonal shifts (cream → raised cream, graphite → raised graphite). There are no ambient or structural shadows.
+Flat. Surfaces sit on the page with 1px hairlines and tonal shifts (paper → raised paper, graphite → raised graphite). There are no ambient or structural shadows.
 
 ### Shadow Vocabulary
-- **Avatar offset** (`box-shadow: 5px 5px 0 var(--brand)`): the one hard, zero-blur yellow shadow, on the avatar only. It is a signature, not a system.
+- **Avatar offset** (`box-shadow: 5px 5px 0 var(--brand)`): the one hard, zero-blur ink block, on the avatar only (black on paper, chalk on graphite). It is a signature, not a system.
 
 ### Named Rules
 **The Flat-By-Default Rule.** No shadows on cards, lists or sections. Hover states change border or background color, never elevation.
 
-**The One Sticker Rule.** The hard yellow offset shadow belongs to the avatar alone. Do not copy it onto buttons or cards.
+**The One Sticker Rule.** The hard offset block behind the avatar belongs to the avatar alone. Do not copy it onto cards. (The cd/ui cartoon button has its own ink shadow; it lives in the lab, not in the site's pages.)
 
 ## Shapes
 
@@ -193,12 +196,12 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 ## Components
 
 ### Header prompt and navigation
-- **Prompt:** mono, `cd/` in bold Ink with a Cursor Yellow Ink slash, then `~/<section> $` in muted text and a blinking yellow block cursor (static under reduced motion). It links home and always shows where you are.
-- **Links:** projetos, lab, blog, CV (four, on purpose) as plain small muted text. Hover turns them Ink (150ms). The current page gets Ink text with a 2px Cursor Yellow underline (6px offset).
+- **Prompt:** mono, `cd/` in bold Ink, then `~/<section> $` in muted text and a blinking ink block cursor (static under reduced motion). It links home and always shows where you are.
+- **Links:** projetos, lab, blog, CV (four, on purpose) as plain small muted text. Hover turns them Ink (150ms). The current page gets Ink text with a 2px Ink underline (6px offset).
 - **Social:** GitHub and LinkedIn live in the hero buttons and as icon links in the footer, not in the header.
 
 ### Home (quiet, Emil-style)
-- **Identity row:** the avatar sticker (64px, 16px radius, 2px black border, hard 4px yellow offset shadow, tilted -3°, straightens on hover) with the comic bubble ("e aí!" / "hey!") on its top-right corner, then name (Ubuntu Medium 15px) and role · city (muted). Nothing bigger than 15px on the page.
+- **Identity row:** the avatar sticker (64px, 16px radius, 2px black border, hard 4px ink offset block, tilted -3°, straightens on hover) with the comic bubble ("e aí!" / "hey!") on its top-right corner, then name (Ubuntu Medium 15px) and role · city (muted). Nothing bigger than 15px on the page.
 - **Sections** are only: hoje (two short sentences in Ink + contact buttons), projetos (curated list), escrita (when there are posts). Experience is said in the "hoje" sentence; the full history lives in /cv.
 - **Projects list:** name in Ink, one-line description in Ink Muted, written by hand in both languages (never the raw GitHub description). On the right: "ver ↗" when there is a public link, otherwise a muted status ("na loopscape", "em breve"). A single muted line below the list carries the GitHub contribution count; there is no contribution grid.
 - **Speech bubble animation:** pops in once, 450ms after load, from scale 0.85 with a slight rotation (360ms strong ease-out); reduced motion only fades it in.
@@ -207,7 +210,7 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 - A quiet muted label in body size (no weight change, no rule line), with an optional muted action on the right ("todos os repositórios ↗").
 
 ### Links in lists
-- Rows are never clickable as a whole and have no hover background. The only action is a small "ver ↗" at the end of the row. Hovering the row turns that link Ink and nudges the arrow 2px up-right while it turns Cursor Yellow Ink (200ms).
+- Rows are never clickable as a whole and have no hover background. The only action is a small "ver ↗" at the end of the row. Hovering the row turns that link Ink and nudges the arrow 2px up-right while it turns Ink (200ms).
 
 ### Locale switch
 - **Style:** two real links (`pt` / `en`, mono) inside a 1px hairline pill with 2px padding. Each language is its own URL; the current one gets a 4% tint and `aria-current`.
@@ -216,16 +219,16 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 
 ### Blog list
 - **Shape:** plain stacked list, no cards. Date (and reading time for notes) in a 7.5rem column on desktop, above the title on mobile; tabular numerals, not mono.
-- **Row:** the whole row is the link (the post is the only action). Hover/focus turns the title underline Cursor Yellow and nudges the arrow 2px right (150ms); focus also gets the ring, never motion.
+- **Row:** the whole row is the link (the post is the only action). Hover/focus turns the title underline Ink and nudges the arrow 2px right (150ms); focus also gets the ring, never motion.
 - **Entry:** rows rise in once on first paint (6px, 220ms ease-out, 40ms steps capped at 8); opacity only under reduced motion. The title morphs into the post header through a view transition.
 
 ### Post page
-- 2px Cursor Yellow reading-progress bar driven by the scroll timeline (CSS only, linear, `scaleX`); hidden under reduced motion or without scroll timelines.
+- 2px Ink reading-progress bar driven by the scroll timeline (CSS only, linear, `scaleX`); hidden under reduced motion or without scroll timelines.
 - h2/h3 carry ids and a hover `#` anchor. Code blocks get a bar with the language and a copy button (press 0.97, icon swap with a 2px blur crossfade).
 - Table of contents (h2s) in the gutter from 1200px; the current section changes color and its 1px rule, nothing moves.
 
 ### Log timeline
-- One 1px rail with a Cursor Yellow dot per day. Rows: mono sha chip (links to GitHub), an optional muted chip for a `Tag:` or `type(scope):` prefix, the subject, relative time (full date in `title`). Rows get a faint hover tint, the one place a list row has a hover background, because each row is a dense record you scan by pointer.
+- One 1px rail with an Ink dot per day. Rows: mono sha chip (links to GitHub), an optional muted chip for a `Tag:` or `type(scope):` prefix, the subject, relative time (full date in `title`). Rows get a faint hover tint, the one place a list row has a hover background, because each row is a dense record you scan by pointer.
 - Above the timeline, a one-year heatmap of the site's own commits (heat ramp, fluid cells: the whole year fits the column, no scrolling). Days with commits are buttons (roving tabindex, arrows move); clicking one, or a tag chip, filters the list and writes `?dia=` / `?tag=` to the URL with `history.replaceState` (a router navigation would replay the page transition). Filtering never animates.
 - /agora shows the same heatmap, static, with the whole-GitHub contribution year.
 
@@ -233,20 +236,20 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 - **Style:** full pill, hairline border, mono 12px, Ink Muted, 8px horizontal padding. Read-only labels, not filters.
 
 ### Terminal fragments (signature)
-- Mono lines styled as a shell: a Cursor Yellow Ink `~`, a muted `$`, the command, then output in Ink. The 404 page ends with a blinking yellow block cursor (`caret-blink`, 1s), static under reduced motion.
+- Mono lines styled as a shell: a Ink `~`, a muted `$`, the command, then output in Ink. The 404 page ends with a blinking ink block cursor (`caret-blink`, 1s), static under reduced motion.
 - The footer hint renders `cd ..` as inline code on a 4% tint with an 8px radius.
 
 ### Skills (`/skills`)
 - A landing for the AI agent skills in the public cd-skills repo, same single column and `main` rhythm as every other page: `PageHeader`, then an install fragment, then one section per skill. The skill name is the only mono heading (an identifier); its sub-blocks are muted `h3` labels 12px above their content, 32px apart.
-- **Install fragment:** the terminal-fragment style (a Cursor Yellow Ink `~`, a muted `$`, the command) on a raised surface with a hairline, plus a copy button. Long commands scroll inside the block, never the page. Install options are the cd/ui `Tabs` (Base UI: arrows move focus, Enter or Space selects); the active tab gets the same 4% tint and Ink text as the locale switch, sliding between tabs, switching without sliding under reduced motion.
-- **Diff block:** a raised block with a file label and a `-6 +1` counter. Removed lines are muted with a strikethrough, added lines are Ink with a Cursor Yellow Ink `+`; no green or red. Lines are real `<del>` / `<ins>` with a visually hidden "removed" / "added".
+- **Install fragment:** the terminal-fragment style (a Ink `~`, a muted `$`, the command) on a raised surface with a hairline, plus a copy button. Long commands scroll inside the block, never the page. Install options are the cd/ui `Tabs` (Base UI: arrows move focus, Enter or Space selects); the active tab gets the same 4% tint and Ink text as the locale switch, sliding between tabs, switching without sliding under reduced motion.
+- **Diff block:** a raised block with a file label and a `-6 +1` counter. Removed lines are muted with a strikethrough, added lines are Ink with a Ink `+`; no green or red. Lines are real `<del>` / `<ins>` with a visually hidden "removed" / "added".
 - **Stat row:** three tabular numbers at most Title size (22px bold) with a small muted label under each; the leading one is Ink and the others muted. No cards.
 - **Steps and definitions:** the ladder and the workflow are plain numbered lists (muted tabular numbers); levels and modes are a two-column term/description list with the term in mono.
 
 ### Lab (`/lab`)
 - A page of live interaction experiments. Each one is a section: lowercase title, one sentence explaining the technique, then a **stage** (raised surface, hairline, 14px radius, min 160px tall, content centered).
-- Current experiments: hold-to-confirm (yellow `clip-path` fill, 1.6s linear while holding, 200ms back on release), copy button with blurred icon swap (200ms), clip-path tabs (inverted copy of the list clipped to the active tab, 250ms ease-in-out), and a mock terminal that navigates the site (no animation, keyboard-first).
-- New experiments follow the same rules as the rest of the site: yellow is the only accent, motion has a named purpose, reduced motion is handled.
+- Current experiments: hold-to-confirm (ink `clip-path` fill with paper text, 1.6s linear while holding, 200ms back on release), copy button with blurred icon swap (200ms), clip-path tabs (inverted copy of the list clipped to the active tab, 250ms ease-in-out), and a mock terminal that navigates the site (no animation, keyboard-first).
+- New experiments follow the same rules as the rest of the site: no hue, ink is the accent, motion has a named purpose, reduced motion is handled.
 
 ### Page transitions
 - Route changes use the View Transitions API through React `<ViewTransition>` around `<main>`: the old content fades out in 120ms, the new one rises 6px out of a 2px blur in 240ms (strong ease-out, 60ms delay). Header and footer don't animate.
@@ -254,14 +257,14 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 - Reduced motion: plain 160ms fade, no movement, no morph.
 
 ### Markdown (blog posts)
-- 16px body at 1.75 line-height; h1/h2/h3 in bold Ubuntu at 24/20/18px with 36px space above; links in Cursor Yellow Ink with underline; blockquotes with a 1px hairline left rule and italic muted text; code blocks on raised surface with a hairline and 14px radius.
+- 16px body at 1.75 line-height; h1/h2/h3 in bold Ubuntu at 24/20/18px with 36px space above; links in Ink with underline; blockquotes with a 1px hairline left rule and italic muted text; code blocks on raised surface with a hairline and 14px radius.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep motion light: only real buttons get press feedback (scale 0.98, 100ms); links and cards change color only.
-- **Do** keep Cursor Yellow the only accent, and keep it small: underlines, rings, bullets, cursor, heat scale.
-- **Do** use cream / graphite surfaces and 1px alpha hairlines (black 8% / white 6%).
+- **Do** keep the interface grayscale; let ink do the accent work in small places: underlines, rings, bullets, cursor, heat scale.
+- **Do** use paper / graphite surfaces and 1px alpha hairlines (black 8% / white 6%).
 - **Do** write UI copy and headings in lowercase, in both pt and en.
 - **Do** use strong ease-out curves (`cubic-bezier(0.23, 1, 0.32, 1)`) with 150-200ms for interface feedback, and gate any movement behind reduced-motion preferences.
 - **Do** separate list items with hairline dividers instead of boxing each one.
@@ -269,8 +272,12 @@ Prefer plain stacked lists (title, then a one-line description, 24px between ite
 
 ### Don't:
 - **Don't** add shadows for elevation; hover changes color or border, not depth.
-- **Don't** reuse the avatar's hard yellow offset shadow anywhere else.
+- **Don't** reuse the avatar's hard offset block anywhere else.
 - **Don't** use mono as decoration on ordinary text.
-- **Don't** introduce a second accent hue or pure white/black page backgrounds.
+- **Don't** introduce an accent hue or pure white/black page backgrounds.
 - **Don't** widen content past the 640px column or add page-level multi-column layouts.
 - **Don't** animate keyboard-triggered actions (the `cd` easter egg navigates instantly).
+
+## Decisions log
+
+- **2026-12-14: yellow accent removed; the site is black and white.** The owner's taste changed and the yellow contrast no longer fit. The accent role moved to the ink itself (`--brand` = `--foreground`), cream became neutral light gray (`#f5f5f5` / `#fafafa`), the dark raised surface lost its warm tint (`#222222`), the heat scale and confetti became grays, and OG images, the console banner, the achievement toast and the wait/progress cursors dropped the yellow. Identity (prompt, avatar sticker, `cd` jokes, lab) stays.

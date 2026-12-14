@@ -28,10 +28,10 @@ export function ConsoleWarning({ locale }: { locale: Locale }) {
 		if (process.env.NODE_ENV !== "production" || printed) return;
 		printed = true;
 		const c = globalThis.console;
-		// Logo e aviso na mesma fonte e cor, como saída de terminal; a dica fica apagada embaixo.
+		// Logo e aviso na mesma fonte, sem cor: herdam a do devtools (claro ou escuro), como saída de terminal.
 		const mono = "font:12px/1.15 ui-monospace,Menlo,Consolas,monospace";
-		c.log(`%c${logo}`, `color:#ffd23f;${mono}`);
-		c.log("%c> sai daqui rapai.", `color:#ffd23f;${mono}`);
+		c.log(`%c${logo}`, mono);
+		c.log("%c> sai daqui rapai.", mono);
 		// A dica fica minúscula e apagada de propósito: é pra achar, não pra ler de cara.
 		c.log(
 			`%c${psst[locale]}`,

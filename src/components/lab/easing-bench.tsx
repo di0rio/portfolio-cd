@@ -143,7 +143,7 @@ export function EasingBench({ play }: { play: string }) {
 					/>
 					{([1, 2] as const).map((n) => (
 						<circle
-							className="cursor-grab fill-brand stroke-[2] stroke-[#1c1c1c] active:cursor-grabbing"
+							className="cursor-grab fill-brand stroke-[2] stroke-background active:cursor-grabbing"
 							cx={sx(n === 1 ? x1 : x2)}
 							cy={sy(n === 1 ? y1 : y2)}
 							key={n}
@@ -172,7 +172,7 @@ export function EasingBench({ play }: { play: string }) {
 								<div className="relative h-5 rounded-full bg-muted">
 									<span
 										className={cn(
-											"absolute top-0 left-0 block rounded-full border-2 border-[#1c1c1c]",
+											"absolute top-0 left-0 block rounded-full border-2 border-background",
 											color,
 										)}
 										ref={ref}
@@ -191,7 +191,7 @@ export function EasingBench({ play }: { play: string }) {
 									className={cn(
 										"rounded-md border px-2 py-1 font-mono text-[12px] outline-none transition-[background-color,color,scale] duration-fast ease-out focus-visible:ring-2 focus-visible:ring-brand motion-safe:active:scale-[0.97]",
 										active
-											? "border-transparent bg-brand text-[#1c1c1c]"
+											? "border-transparent bg-brand text-brand-contrast"
 											: "text-muted-foreground hover:bg-accent hover:text-foreground",
 									)}
 									key={name}

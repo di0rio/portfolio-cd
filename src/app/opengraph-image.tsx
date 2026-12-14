@@ -33,7 +33,7 @@ export default async function Image() {
 					style={{
 						borderRadius: 36,
 						border: "4px solid #000",
-						boxShadow: "8px 8px 0 #ffd23f",
+						boxShadow: "8px 8px 0 #f5f5f5",
 					}}
 					width={180}
 				/>
@@ -56,13 +56,13 @@ export default async function Image() {
 				}}
 			>
 				<div style={{ display: "flex" }}>
-					<span style={{ color: "#ffd23f" }}>~</span>&nbsp;$ cd {site.github}
+					<span style={{ color: "#f5f5f5" }}>~</span>&nbsp;$ cd {site.github}
 					<span
 						style={{
 							width: 18,
 							height: 36,
 							marginLeft: 10,
-							background: "#ffd23f",
+							background: "#f5f5f5",
 						}}
 					/>
 				</div>

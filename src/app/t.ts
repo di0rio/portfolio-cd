@@ -19,6 +19,9 @@ export default {
 		pt: "Sou dev front-end júnior na Loopscape e trabalho na Loopvet, um sistema pra clínica veterinária. O que eu mais curto é motion e design, e o lab aqui do site é onde eu demonstro isso.",
 		en: "I'm a junior front-end dev at Loopscape, working on Loopvet, a system for veterinary clinics. What I enjoy most is motion and design, and the lab on this site is where I show that.",
 	},
+	// Trechos da bio e do "side" que ganham rabisco de caneta; têm que existir igualzinho no texto acima/abaixo.
+	bioMark: { pt: "motion e design", en: "motion and design" },
+	sideMark: { pt: "reviso bastante", en: "I review a lot" },
 	side: {
 		pt: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 		en: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",
@@ -52,8 +55,8 @@ export default {
 		// Um número por projeto, tirado do estudo de caso (home e /projetos).
 		metric: {
 			cdui: {
-				pt: "32 componentes e 15 blocos, ~695 B em gzip em média",
-				en: "32 components and 15 blocks, ~695 B gzipped on average",
+				pt: "35 componentes e 15 blocos, ~1 kB em gzip em média",
+				en: "35 components and 15 blocks, ~1 kB gzipped on average",
 			},
 			converter: {
 				pt: "nenhum arquivo sai do navegador",
@@ -97,10 +100,11 @@ export default {
 		learning: { pt: "estudando", en: "learning" },
 	},
 	error: {
-		title: { pt: "algo deu errado.", en: "something went wrong." },
+		// Vale pra qualquer falha de página (error.tsx e global-error.tsx), não só pro GitHub fora do ar.
+		title: { pt: "essa página não carregou.", en: "this page didn't load." },
 		body: {
-			pt: "Não rolou carregar os dados do GitHub agora. Tenta de novo daqui a pouco.",
-			en: "I couldn’t load GitHub data just now. Give it another try in a bit.",
+			pt: "Pode ser o GitHub fora do ar ou uma falha minha. Tenta de novo daqui a pouco.",
+			en: "GitHub might be down, or something broke on my end. Give it another try in a bit.",
 		},
 		retry: { pt: "tentar de novo", en: "try again" },
 	},
@@ -113,7 +117,7 @@ export default {
 	},
 	writing: {
 		title: { pt: "escrita", en: "writing" },
-		all: { pt: "ver todos", en: "see all" },
+		all: { pt: "ver todos os posts", en: "see all posts" },
 	},
 	notFound: {
 		path: { pt: "pagina-que-nao-existe", en: "page-that-doesnt-exist" },

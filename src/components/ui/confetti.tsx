@@ -20,7 +20,13 @@ export type ConfettiOptions = {
 	power?: number;
 };
 
-const COLORS = ["var(--brand)", "#E53935", "#1E88E5", "#43A047", "#FB8C00"];
+// Só cinzas: o site é preto e branco, o confete também. Sem o heat-1, que no escuro é 22% e some no fundo.
+const COLORS = [
+	"var(--foreground)",
+	"var(--muted-foreground)",
+	"var(--heat-3)",
+	"var(--heat-2)",
+];
 const SHAPES: ConfettiShape[] = ["square", "circle", "strip"];
 const GRAVITY = 1500; // px/s²
 const STEPS = 12; // amostras da curva física; o WAAPI interpola entre elas

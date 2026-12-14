@@ -20,6 +20,17 @@ export default {
 	resetLabel: { pt: "zerar", en: "reset" },
 	resetDone: { pt: "zerado", en: "cleared" },
 	items: {
+		corredor: {
+			name: { pt: "corredor", en: "runner" },
+			desc: {
+				pt: "fez 100 pontos no joguinho do rodapé.",
+				en: "scored 100 points in the footer game.",
+			},
+			hint: {
+				pt: "lá embaixo de toda página tem alguém correndo.",
+				en: "someone is running at the bottom of every page.",
+			},
+		},
 		curioso: {
 			name: { pt: "curioso", en: "curious" },
 			desc: {

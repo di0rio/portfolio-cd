@@ -22,7 +22,7 @@ export default async function NotFound() {
 				>
 					404
 				</p>
-				<h1 className="-translate-x-1/2 -translate-y-1/2 -rotate-6 absolute top-1/2 left-1/2 whitespace-nowrap rounded-2xl border-[3px] border-black bg-brand px-4 py-2 font-heading font-semibold text-brand-contrast text-lg shadow-[5px_5px_0_#000] sm:text-2xl">
+				<h1 className="-translate-x-1/2 -translate-y-1/2 -rotate-6 absolute top-1/2 left-1/2 whitespace-nowrap rounded-2xl border-[3px] border-black bg-white px-4 py-2 font-heading font-semibold text-black text-lg shadow-[5px_5px_0_#000] sm:text-2xl">
 					{copy.title}
 				</h1>
 			</div>

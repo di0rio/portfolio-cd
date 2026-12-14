@@ -16,7 +16,7 @@ type NavCopy = {
 
 /**
  * Topo do site como um prompt: `cd/ ~/blog $▍` mostra onde você está, e os links são os
- * lugares pra onde dá pra ir. A página atual ganha sublinhado amarelo.
+ * lugares pra onde dá pra ir. A página atual ganha sublinhado na cor da tinta.
  */
 export function SiteNav({ locale, copy }: { locale: Locale; copy: NavCopy }) {
 	const path = stripLocale(usePathname() ?? "/");

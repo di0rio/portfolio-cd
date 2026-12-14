@@ -13,7 +13,6 @@ export const translations = {
 				intro: "O que tá ocupando meu tempo e no que eu tô mexendo agora.",
 				workingTitle: "no que eu tô mexendo",
 				workingEmpty: "não consegui falar com o github agora. tenta de novo daqui a pouco.",
-				updatedAgo: (v: { when: string }) => `atualizado ${v.when}`,
 				caseStudy: "estudo de caso",
 				studyingTitle: "estudando",
 				study1: "front-end, principalmente motion e design.",
@@ -60,6 +59,11 @@ export const translations = {
 				resetLabel: "zerar",
 				resetDone: "zerado",
 				items: {
+					corredor: {
+						name: "corredor",
+						desc: "fez 100 pontos no joguinho do rodapé.",
+						hint: "lá embaixo de toda página tem alguém correndo.",
+					},
 					curioso: {
 						name: "curioso",
 						desc: "digitou o código do Konami.",
@@ -162,13 +166,13 @@ export const translations = {
 					email: "e-mail",
 					topic: "o que você precisa",
 					message: "mensagem",
-					namePlaceholder: "como posso te chamar?",
+					namePlaceholder: "Ana Lima",
 					emailPlaceholder: "voce@empresa.com",
-					placeholder: "Qual a ideia do projeto? Pra quando você precisa? Se tiver referência ou link, manda junto.",
+					placeholder: "Ex.: preciso de uma landing page pro lançamento do app em março. O layout tá no Figma.",
 					send: "enviar",
 					hint: "Cai direto no meu e-mail e eu respondo por lá.",
 					errName: "Informe seu nome.",
-					errEmail: "Informe um e-mail válido.",
+					errEmail: "Digite um e-mail no formato voce@empresa.com.",
 					errMessage: "Conta um pouco mais (pelo menos 20 caracteres).",
 					sentTitle: "mensagem enviada",
 					sentText: "Valeu! Chegou aqui, já já te respondo.",
@@ -256,7 +260,7 @@ export const translations = {
 				},
 				easing: {
 					title: "curva de easing",
-					desc: "arraste as bolinhas amarelas do gráfico. a bolinha de cima corre com a sua curva e a de baixo é linear, pra comparar. passar de 1 no eixo y é o que dá o efeito de mola.",
+					desc: "arraste as bolinhas do gráfico. a bolinha de cima corre com a sua curva e a de baixo é linear, pra comparar. passar de 1 no eixo y é o que dá o efeito de mola.",
 					teaches: "quase tudo na interface pede ease-out: começa rápido e chega devagar, então parece responder na hora.",
 				},
 				stagger: {
@@ -337,6 +341,8 @@ export const translations = {
 			bubble: "salve!",
 			today: "hoje",
 			bio: "Sou dev front-end júnior na Loopscape e trabalho na Loopvet, um sistema pra clínica veterinária. O que eu mais curto é motion e design, e o lab aqui do site é onde eu demonstro isso.",
+			bioMark: "motion e design",
+			sideMark: "reviso bastante",
 			side: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 			projects: {
 				title: "projetos",
@@ -347,7 +353,7 @@ export const translations = {
 				hub: "A ferramenta que eu uso pra trazer os dados de uma clínica de outro sistema pra Loopvet, conferindo tudo antes de importar.",
 				fin: "As finanças lá de casa num painel, com aviso no Discord. Só lê os dados do banco, nunca mexe em dinheiro.",
 				metric: {
-					cdui: "32 componentes e 15 blocos, ~695 B em gzip em média",
+					cdui: "35 componentes e 15 blocos, ~1 kB em gzip em média",
 					converter: "nenhum arquivo sai do navegador",
 					cdai: "roda 100% no seu computador, com Ollama",
 					sentinel: "mil tentativas de login viram um alerta só",
@@ -368,8 +374,8 @@ export const translations = {
 				learning: "estudando",
 			},
 			error: {
-				title: "algo deu errado.",
-				body: "Não rolou carregar os dados do GitHub agora. Tenta de novo daqui a pouco.",
+				title: "essa página não carregou.",
+				body: "Pode ser o GitHub fora do ar ou uma falha minha. Tenta de novo daqui a pouco.",
 				retry: "tentar de novo",
 			},
 			repos: {
@@ -381,7 +387,7 @@ export const translations = {
 			},
 			writing: {
 				title: "escrita",
-				all: "ver todos",
+				all: "ver todos os posts",
 			},
 			notFound: {
 				path: "pagina-que-nao-existe",
@@ -437,7 +443,7 @@ export const translations = {
 					title: "busca e comandos",
 					input: "Buscar páginas, posts e ações",
 					placeholder: "buscar ou digitar um comando…",
-					empty: "nada por aqui.",
+					empty: "nada encontrado. tenta outra palavra.",
 					close: "Fechar",
 					navigate: "navegar",
 					select: "abrir",
@@ -460,6 +466,13 @@ export const translations = {
 					hint: "psst: digita",
 					social: "Redes",
 				},
+				runner: {
+					label: "joguinho: clica ou aperta espaço pra pular",
+					idle: "clica aqui e aperta espaço pra correr",
+					hit: "bateu no",
+					again: "pts · de novo?",
+					best: "recorde",
+				},
 				egg: {
 					title: "comandos",
 					intro: "digita em qualquer lugar da página:",
@@ -477,7 +490,6 @@ export const translations = {
 				intro: "What’s taking up my time and what I’m working on right now.",
 				workingTitle: "what i'm working on",
 				workingEmpty: "couldn't reach github right now. try again in a bit.",
-				updatedAgo: (v: { when: string }) => `updated ${v.when}`,
 				caseStudy: "case study",
 				studyingTitle: "studying",
 				study1: "front-end, mostly motion and design.",
@@ -524,6 +536,11 @@ export const translations = {
 				resetLabel: "reset",
 				resetDone: "cleared",
 				items: {
+					corredor: {
+						name: "runner",
+						desc: "scored 100 points in the footer game.",
+						hint: "someone is running at the bottom of every page.",
+					},
 					curioso: {
 						name: "curious",
 						desc: "typed the Konami code.",
@@ -626,13 +643,13 @@ export const translations = {
 					email: "email",
 					topic: "what you need",
 					message: "message",
-					namePlaceholder: "what should I call you?",
+					namePlaceholder: "Alex Morgan",
 					emailPlaceholder: "you@company.com",
-					placeholder: "What's the project about? When do you need it? If you have references or links, send them along.",
+					placeholder: "E.g. I need a landing page for our app launch in March. The layout is in Figma.",
 					send: "send",
 					hint: "It lands straight in my inbox and I reply from there.",
 					errName: "Enter your name.",
-					errEmail: "Enter a valid email address.",
+					errEmail: "Enter an email like you@company.com.",
 					errMessage: "Tell me a bit more (at least 20 characters).",
 					sentTitle: "message sent",
 					sentText: "Thanks! Got it, I'll get back to you soon.",
@@ -720,7 +737,7 @@ export const translations = {
 				},
 				easing: {
 					title: "easing curve",
-					desc: "drag the yellow dots on the graph. the top ball runs on your curve and the bottom one is linear, for comparison. going past 1 on the y axis is what gives the springy overshoot.",
+					desc: "drag the dots on the graph. the top ball runs on your curve and the bottom one is linear, for comparison. going past 1 on the y axis is what gives the springy overshoot.",
 					teaches: "almost everything in an interface wants ease-out: it starts fast and lands slow, so it feels instant.",
 				},
 				stagger: {
@@ -801,6 +818,8 @@ export const translations = {
 			bubble: "hey!",
 			today: "today",
 			bio: "I'm a junior front-end dev at Loopscape, working on Loopvet, a system for veterinary clinics. What I enjoy most is motion and design, and the lab on this site is where I show that.",
+			bioMark: "motion and design",
+			sideMark: "I review a lot",
 			side: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",
 			projects: {
 				title: "projects",
@@ -811,7 +830,7 @@ export const translations = {
 				hub: "The tool I use to bring a clinic's data from another system into Loopvet, checking everything before it imports.",
 				fin: "Our household finances in one dashboard, with alerts on Discord. It only reads bank data and never moves money.",
 				metric: {
-					cdui: "32 components and 15 blocks, ~695 B gzipped on average",
+					cdui: "35 components and 15 blocks, ~1 kB gzipped on average",
 					converter: "no file ever leaves the browser",
 					cdai: "runs 100% on your computer, with Ollama",
 					sentinel: "a thousand login attempts become a single alert",
@@ -832,8 +851,8 @@ export const translations = {
 				learning: "learning",
 			},
 			error: {
-				title: "something went wrong.",
-				body: "I couldn’t load GitHub data just now. Give it another try in a bit.",
+				title: "this page didn't load.",
+				body: "GitHub might be down, or something broke on my end. Give it another try in a bit.",
 				retry: "try again",
 			},
 			repos: {
@@ -845,7 +864,7 @@ export const translations = {
 			},
 			writing: {
 				title: "writing",
-				all: "see all",
+				all: "see all posts",
 			},
 			notFound: {
 				path: "page-that-doesnt-exist",
@@ -901,7 +920,7 @@ export const translations = {
 					title: "search and commands",
 					input: "Search pages, posts and actions",
 					placeholder: "search or type a command…",
-					empty: "nothing here.",
+					empty: "nothing found. try another word.",
 					close: "Close",
 					navigate: "navigate",
 					select: "open",
@@ -923,6 +942,13 @@ export const translations = {
 					made: "made by cauã.",
 					hint: "psst: type",
 					social: "Social",
+				},
+				runner: {
+					label: "mini game: click or press space to jump",
+					idle: "click here and press space to run",
+					hit: "hit the",
+					again: "pts · again?",
+					best: "best",
 				},
 				egg: {
 					title: "commands",

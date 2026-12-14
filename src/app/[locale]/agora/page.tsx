@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Heatmap } from "@/components/heatmap";
+import { IndexDate, IndexList } from "@/components/index-list";
 import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { localePath } from "@/i18n/path";
@@ -20,24 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const link =
 	"underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand";
 
-// Unidades do maior pro menor; a primeira em que a diferença cabe vira o texto ("há 3 dias").
-const units: [Intl.RelativeTimeFormatUnit, number][] = [
-	["year", 365 * 86400],
-	["month", 30 * 86400],
-	["day", 86400],
-	["hour", 3600],
-	["minute", 60],
-];
-
-function ago(rtf: Intl.RelativeTimeFormat, iso: string) {
-	const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
-	const [unit, size] = units.find(([, s]) => Math.abs(seconds) >= s) ?? [
-		"minute",
-		60,
-	];
-	return rtf.format(Math.trunc(seconds / size), unit);
-}
-
 export default async function Agora() {
 	const { t, locale, dateLocale } = await getT();
 	const copy = t.app.agora;
@@ -45,7 +28,6 @@ export default async function Agora() {
 		getRecentRepos(),
 		getContributions(),
 	]);
-	const rtf = new Intl.RelativeTimeFormat(dateLocale, { numeric: "auto" });
 	const fmt = new Intl.DateTimeFormat(dateLocale, {
 		day: "numeric",
 		month: "long",
@@ -66,7 +48,8 @@ export default async function Agora() {
 				{repos.length === 0 ? (
 					<p className="text-muted-foreground">{copy.workingEmpty}</p>
 				) : (
-					<ul className="flex flex-col gap-6">
+					// Data do último push na coluna da esquerda, igual às listas do /blog: dá pra ver o ritmo de cima pra baixo.
+					<IndexList>
 						{repos.map((repo) => {
 							const project = projects.find(
 								(p) =>
@@ -74,41 +57,49 @@ export default async function Agora() {
 									p.repo?.toLowerCase().endsWith(`/${repo.name.toLowerCase()}`),
 							);
 							return (
-								<li key={repo.name}>
-									<a
-										className={link}
-										href={repo.url}
-										rel="noopener noreferrer"
-										target="_blank"
-									>
-										{repo.name}
-									</a>
-									{repo.description && (
-										<p className="text-muted-foreground">{repo.description}</p>
-									)}
-									<p className="mt-0.5 text-muted-foreground text-sm">
-										{repo.language && (
-											<span className="font-mono">{repo.language} · </span>
+								<li
+									className="grid grid-cols-[5.75rem_1fr] items-baseline gap-x-4 gap-y-0.5 py-3 max-sm:grid-cols-1"
+									key={repo.name}
+								>
+									<IndexDate date={repo.pushedAt} />
+									<div className="min-w-0">
+										<a
+											className={link}
+											href={repo.url}
+											rel="noopener noreferrer"
+											target="_blank"
+										>
+											{repo.name}
+										</a>
+										{repo.description && (
+											<p className="text-muted-foreground text-sm">
+												{repo.description}
+											</p>
 										)}
-										<time dateTime={repo.pushedAt}>
-											{copy.updatedAgo({ when: ago(rtf, repo.pushedAt) })}
-										</time>
-										{project && (
-											<>
-												{" · "}
-												<Link
-													className={link}
-													href={localePath(locale, `/projetos/${project.slug}`)}
-												>
-													{copy.caseStudy}
-												</Link>
-											</>
+										{(repo.language || project) && (
+											<p className="mt-0.5 text-muted-foreground text-sm">
+												{repo.language && (
+													<span className="font-mono">{repo.language}</span>
+												)}
+												{repo.language && project && " · "}
+												{project && (
+													<Link
+														className={link}
+														href={localePath(
+															locale,
+															`/projetos/${project.slug}`,
+														)}
+													>
+														{copy.caseStudy}
+													</Link>
+												)}
+											</p>
 										)}
-									</p>
+									</div>
 								</li>
 							);
 						})}
-					</ul>
+					</IndexList>
 				)}
 			</Section>
 

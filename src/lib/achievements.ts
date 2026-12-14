@@ -12,6 +12,7 @@ export const achievements = [
 	{ id: "leitor" },
 	{ id: "explorador" },
 	{ id: "recado" },
+	{ id: "corredor" },
 ] as const satisfies readonly { id: string; secret?: true }[];
 
 export type AchievementId = (typeof achievements)[number]["id"];

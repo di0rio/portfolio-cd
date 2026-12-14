@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
+import { IndexDate, IndexList } from "@/components/index-list";
 import { HoldToConfirm } from "@/components/lab/hold-to-confirm";
 import { ProjectMetric } from "@/components/project-metric";
+import { withScribble } from "@/components/scribble";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
 import { localePath } from "@/i18n/path";
@@ -36,10 +38,6 @@ export default async function Home() {
 		getBlogPosts(locale).then((p) => p.slice(0, 3)),
 		getContributions(),
 	]);
-	const fmt = new Intl.DateTimeFormat(dateLocale, {
-		day: "numeric",
-		month: "short",
-	});
 	const place = `${site.location.city}, ${site.location.region}`.toLowerCase();
 
 	return (
@@ -48,7 +46,7 @@ export default async function Home() {
           O fundo no <img> tapa a fresta clara que o antialias da rotação deixa entre borda e imagem. */}
 			<section className="flex items-center gap-4">
 				<div className="relative shrink-0">
-					{/* Avatar e "sombra" giram juntos num wrapper. A sombra é um bloco amarelo atrás, não box-shadow:
+					{/* Avatar e "sombra" giram juntos num wrapper. A sombra é um bloco na cor da marca atrás, não box-shadow:
 					    box-shadow não pinta embaixo da própria borda, e a borda girada (suavizada) deixava ver o fundo
 					    numa fresta de 1px. O desenho não tem fundo: o do adesivo segue o tema (papel branco no claro, grafite no escuro). */}
 					<div className="relative size-16 -rotate-3 transition-transform duration-200 ease-out motion-safe:hover:rotate-0">
@@ -74,7 +72,7 @@ export default async function Home() {
 					</div>
 					<span
 						aria-hidden="true"
-						className="absolute bottom-[calc(100%-4px)] left-[62%] origin-bottom-left animate-bubble whitespace-nowrap rounded-lg border-2 border-black bg-white px-1.5 font-heading font-medium text-brand-contrast text-xs leading-5 after:absolute after:top-full after:left-2 after:-mt-1 after:size-2 after:rotate-45 after:border-black after:border-r-2 after:border-b-2 after:bg-white"
+						className="absolute bottom-[calc(100%-4px)] left-[62%] origin-bottom-left animate-bubble whitespace-nowrap rounded-lg border-2 border-black bg-white px-1.5 font-heading font-medium text-black text-xs leading-5 after:absolute after:top-full after:left-2 after:-mt-1 after:size-2 after:rotate-45 after:border-black after:border-r-2 after:border-b-2 after:bg-white"
 					>
 						{copy.bubble}
 					</span>
@@ -98,8 +96,12 @@ export default async function Home() {
 
 			<Section id="hoje" title={copy.today}>
 				<div className="flex flex-col gap-3">
-					<p className="text-pretty">{copy.bio}</p>
-					<p className="text-pretty">{copy.side}</p>
+					<p className="text-pretty">
+						{withScribble(copy.bio, copy.bioMark, "circle")}
+					</p>
+					<p className="text-pretty">
+						{withScribble(copy.side, copy.sideMark, "underline", 1300)}
+					</p>
 				</div>
 				{/* Freela fica só no rodapé: com emprego fixo, anúncio no topo passa o recado errado. */}
 				<div className="mt-6">
@@ -271,24 +273,26 @@ export default async function Home() {
 					id="escrita"
 					title={copy.writing.title}
 				>
-					<ul className="flex flex-col gap-6">
+					{/* Só título e data, como uma linha de changelog: o resumo fica pro /blog. */}
+					<IndexList>
 						{posts.map((post) => (
 							<li key={post.slug}>
 								<Link
-									className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand"
+									className="group -mx-2 grid grid-cols-[5.75rem_1fr_auto] items-baseline gap-x-4 gap-y-0.5 max-sm:grid-cols-1 rounded-md px-2 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-brand"
 									href={localePath(locale, `/blog/${post.slug}`)}
 								>
-									{post.title}
+									<IndexDate date={post.date} />
+									<span className="min-w-0 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
+										{post.title}
+									</span>
+									<ArrowRightIcon
+										aria-hidden="true"
+										className="size-3.5 translate-y-0.5 text-muted-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 max-sm:hidden"
+									/>
 								</Link>
-								<p className="text-muted-foreground">
-									{post.description}{" "}
-									<time className="text-sm tabular-nums" dateTime={post.date}>
-										· {fmt.format(new Date(post.date))}
-									</time>
-								</p>
 							</li>
 						))}
-					</ul>
+					</IndexList>
 				</Section>
 			)}
 		</>

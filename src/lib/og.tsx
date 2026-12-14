@@ -75,13 +75,13 @@ export async function pageOg({
 					color: "#a3a3a3",
 				}}
 			>
-				<span style={{ color: "#ffd23f" }}>~</span>&nbsp;$ cd ~/{clip(path, 40)}
+				<span style={{ color: "#f5f5f5" }}>~</span>&nbsp;$ cd ~/{clip(path, 40)}
 				<span
 					style={{
 						width: 18,
 						height: 36,
 						marginLeft: 10,
-						background: "#ffd23f",
+						background: "#f5f5f5",
 					}}
 				/>
 			</div>
@@ -117,7 +117,7 @@ export async function pageOg({
 					style={{
 						borderRadius: 18,
 						border: "3px solid #000",
-						boxShadow: "5px 5px 0 #ffd23f",
+						boxShadow: "5px 5px 0 #f5f5f5",
 					}}
 					width={88}
 				/>

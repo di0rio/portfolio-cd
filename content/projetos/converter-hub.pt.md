@@ -11,7 +11,7 @@ converter um arquivo geralmente é subir ele num site qualquer. se o arquivo é 
 o que eu queria:
 
 - converter **sem upload** e sem servidor pra manter;
-- aceitar formato chato de verdade (dump de 24 motores de SQL, banco SQLite com WAL, arquivo do Firebird, backup do SQL Server);
+- aceitar formato chato de verdade (dump de 24 motores de SQL, banco SQLite com WAL, arquivo do Firebird, backup do SQL Server, tabela dBase e FoxPro);
 - dar erro claro quando o arquivo não encaixa, em vez de entregar um resultado torto.
 
 ## a ideia
@@ -33,7 +33,7 @@ são seis ferramentas, cada uma com a sua rota:
 | ferramenta | rota | lê | escreve |
 | --- | --- | --- | --- |
 | planilhas | `/spreadsheet` | XLSX, XLSM, XLS, XLSB, ODS, CSV, TSV | XLSX, CSV, JSON, Markdown, SQL |
-| SQL | `/sql` | dumps de 24 motores, banco SQLite (com WAL), arquivos do Firebird 2.x a 5 e backups gbak, backups do SQL Server | SQL, CSV, XLSX, JSON, JSON Lines, Markdown |
+| SQL | `/sql` | dumps de 24 motores, banco SQLite (com WAL), arquivos do Firebird 2.x a 5 e backups gbak, backups do SQL Server, tabelas dBase e FoxPro com os arquivos de memo | SQL, CSV, XLSX, JSON, JSON Lines, Markdown |
 | dados | `/data` | CSV, TSV, JSON, JSON Lines, YAML, XML | CSV, TSV, JSON, JSON Lines, YAML, Markdown, SQL, XLSX |
 | markdown | `/markdown` | Markdown, HTML | HTML, Markdown |
 | JSON pra TypeScript | `/json-to-typescript` | JSON | TypeScript |
