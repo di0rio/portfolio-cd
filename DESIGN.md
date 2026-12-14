@@ -113,7 +113,7 @@ A two-theme grayscale palette. There is no accent hue: the "brand" color is the 
 
 ### Ink (the accent role)
 - **Ink** (`ink`) / **Chalk** (`chalk`): primary text in light / dark, and also everything the old yellow did: the avatar's offset block, link text and hover underlines, focus rings, bullets, the 404 and header cursors, the reading-progress bar, the log dots, the hold-to-confirm fill. In code these stay the `--brand`, `--brand-foreground` and `--brand-contrast` tokens, defined once as `var(--foreground)` / `var(--foreground)` / `var(--background)` so they follow the theme without a `.dark` override.
-- **Selection** is ink at 16% (at 45% the selected text would disappear into it).
+- **Selection** is ink at 16% (at 45% the selected text would disappear into it); the lab knob flash uses 18% for the same reason. In the lab, a knob changed from its default shows a solid underline instead of a dotted one.
 
 ### Neutral
 - **Paper** (`paper`): light-theme page background.

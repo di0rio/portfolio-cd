@@ -235,7 +235,7 @@ function useFlash(value: KnobValue, quiet: () => boolean) {
 		ref.current?.animate(
 			[
 				{
-					backgroundColor: "color-mix(in srgb, var(--brand) 55%, transparent)",
+					backgroundColor: "color-mix(in srgb, var(--brand) 18%, transparent)",
 				},
 				{ backgroundColor: "transparent" },
 			],
@@ -449,10 +449,11 @@ export function Knob({
 					aria-valuetext={`${value}${unit}`}
 					className={cn(
 						"cursor-ew-resize touch-pan-y select-none rounded-sm px-1 py-1 tabular-nums underline decoration-dotted underline-offset-4 outline-none transition-colors duration-fast ease-out focus-visible:ring-2 focus-visible:ring-brand",
+						// Sem cor de destaque, o que marca "fora do padrão" é o sublinhado sólido (o padrão é pontilhado).
 						dragging
 							? "bg-brand text-brand-contrast decoration-transparent"
 							: changed
-								? "text-brand-foreground decoration-brand hover:bg-brand/15"
+								? "text-brand-foreground decoration-solid decoration-brand hover:bg-brand/15"
 								: "text-foreground decoration-muted-foreground/60 hover:bg-accent",
 					)}
 					onDoubleClick={edit}
@@ -559,7 +560,7 @@ export function Toggle({ k }: { k: string }) {
 			className={cn(
 				"cursor-pointer rounded-sm px-1 py-1 underline decoration-dotted underline-offset-4 outline-none transition-colors duration-fast ease-out focus-visible:ring-2 focus-visible:ring-brand",
 				on !== state.defaults[k]
-					? "text-brand-foreground decoration-brand hover:bg-brand/15"
+					? "text-brand-foreground decoration-solid decoration-brand hover:bg-brand/15"
 					: "text-foreground decoration-muted-foreground/60 hover:bg-accent",
 			)}
 			onClick={() => state.set(k, !on)}

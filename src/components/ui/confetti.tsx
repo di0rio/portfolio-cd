@@ -20,12 +20,12 @@ export type ConfettiOptions = {
 	power?: number;
 };
 
-// Tons de cinza da escala do heatmap: o site é preto e branco, o confete também.
+// Só cinzas: o site é preto e branco, o confete também. Sem o heat-1, que no escuro é 22% e some no fundo.
 const COLORS = [
 	"var(--foreground)",
+	"var(--muted-foreground)",
 	"var(--heat-3)",
 	"var(--heat-2)",
-	"var(--heat-1)",
 ];
 const SHAPES: ConfettiShape[] = ["square", "circle", "strip"];
 const GRAVITY = 1500; // px/s²
