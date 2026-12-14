@@ -128,6 +128,9 @@ export const translations = {
 					converter: "Conversor de planilhas, dados e imagens que roda inteiro no navegador, sem upload.",
 					cdai: "Agente de código local em que o modelo sugere e o código decide o que pode acontecer.",
 					sentinel: "Motor de detecção de ataques em Go, com regras YAML testadas contra logs de sshd e nginx.",
+					facet: "Cliente desktop em Rust (Tauri) que roda as CLIs oficiais de seis agentes de IA numa interface só, sem chamar as APIs dos modelos.",
+					bruinar: "GitHub App que revisa pull requests com o Claude Code no GitHub Actions do próprio repositório; cada achado precisa de um caso concreto.",
+					visual: "Identidade visual gerada em código: avatar e mascotes em SVG a partir de scripts Python.",
 					hub: "Projeto pessoal pra trazer os dados de clínicas pra Loopvet, conferindo tudo antes de importar.",
 					fin: "Finanças da família via Open Finance, somente leitura: dashboard e avisos no Discord.",
 				},
@@ -326,6 +329,15 @@ export const translations = {
 				sentinel: {
 					intro: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
 				},
+				facet: {
+					intro: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+				},
+				bruinar: {
+					intro: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+				},
+				visual: {
+					intro: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+				},
 				hub: {
 					intro: "O que eu uso pra trazer os dados de uma clínica pra Loopvet. Antes de importar, ele mostra o que ia acontecer sem mexer em nada.",
 				},
@@ -350,6 +362,9 @@ export const translations = {
 				converter: "Converte planilha, imagem e outros arquivos direto no navegador.",
 				cdai: "Um agente de código em que a IA sugere e o próprio programa confere antes de fazer qualquer coisa.",
 				sentinel: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
+				facet: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+				bruinar: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+				visual: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
 				hub: "A ferramenta que eu uso pra trazer os dados de uma clínica de outro sistema pra Loopvet, conferindo tudo antes de importar.",
 				fin: "As finanças lá de casa num painel, com aviso no Discord. Só lê os dados do banco, nunca mexe em dinheiro.",
 				metric: {
@@ -357,6 +372,9 @@ export const translations = {
 					converter: "nenhum arquivo sai do navegador",
 					cdai: "roda 100% no seu computador, com Ollama",
 					sentinel: "mil tentativas de login viram um alerta só",
+					facet: "~1.900 tokens de contexto fixo no Chat, contra ~61.500 no terminal",
+					bruinar: "sem servidor: roda no seu Actions, com o seu plano do Claude",
+					visual: "5 mascotes, todos legíveis em 32 px",
 					hub: "de 1 pra até 10 clínicas migradas por dia, em teste",
 					fin: "350+ testes, e nenhum valor fica salvo",
 				},
@@ -605,6 +623,9 @@ export const translations = {
 					converter: "Spreadsheet, data and image converter that runs entirely in the browser, with no upload.",
 					cdai: "Local coding agent where the model suggests and code decides what can happen.",
 					sentinel: "Attack detection engine in Go, with YAML rules tested against sshd and nginx logs.",
+					facet: "Rust (Tauri) desktop client that runs six AI agents' official CLIs in one interface, without calling the model APIs.",
+					bruinar: "GitHub App that reviews pull requests with Claude Code in the repository's own GitHub Actions; every finding needs a concrete case.",
+					visual: "Visual identity generated in code: avatar and mascots as SVG from Python scripts.",
 					hub: "Personal project for bringing clinic data into Loopvet, checking everything before it imports.",
 					fin: "Family finances via Open Finance, read-only: a dashboard and Discord alerts.",
 				},
@@ -803,6 +824,15 @@ export const translations = {
 				sentinel: {
 					intro: "Reads server logs and flags what looks like an attack. It's where I study security.",
 				},
+				facet: {
+					intro: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+				},
+				bruinar: {
+					intro: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+				},
+				visual: {
+					intro: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
+				},
 				hub: {
 					intro: "What I use to bring a clinic's data into Loopvet. Before importing, it shows what would happen without touching anything.",
 				},
@@ -827,6 +857,9 @@ export const translations = {
 				converter: "Converts spreadsheets, images and other files right in your browser.",
 				cdai: "A coding agent where the AI suggests and the program itself checks before doing anything.",
 				sentinel: "Reads server logs and flags what looks like an attack. It's where I study security.",
+				facet: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+				bruinar: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+				visual: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
 				hub: "The tool I use to bring a clinic's data from another system into Loopvet, checking everything before it imports.",
 				fin: "Our household finances in one dashboard, with alerts on Discord. It only reads bank data and never moves money.",
 				metric: {
@@ -834,6 +867,9 @@ export const translations = {
 					converter: "no file ever leaves the browser",
 					cdai: "runs 100% on your computer, with Ollama",
 					sentinel: "a thousand login attempts become a single alert",
+					facet: "~1,900 fixed context tokens in Chat, vs ~61,500 in the terminal",
+					bruinar: "no server: runs in your Actions, on your Claude plan",
+					visual: "5 mascots, all readable at 32 px",
 					hub: "from 1 to up to 10 clinics migrated a day, in testing",
 					fin: "350+ tests, and no amount is ever stored",
 				},
