@@ -8,6 +8,8 @@ export default {
 		pt: "Cada mudança que foi parar no código do site.",
 		en: "Every change that made it into the site's code.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: { pt: "direto dos commits", en: "straight from the commits" },
 	empty: {
 		pt: "não consegui carregar os commits agora. o histórico completo tá no github.",
 		en: "couldn't load the commits right now. the full history is on github.",

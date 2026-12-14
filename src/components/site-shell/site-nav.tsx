@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { scribblePaths } from "@/components/scribble";
 import type { Locale } from "@/i18n/generated";
 import { localePath, stripLocale } from "@/i18n/path";
 
@@ -11,12 +12,11 @@ type NavCopy = {
 	projects: string;
 	lab: string;
 	blog: string;
-	cv: string;
 };
 
 /**
  * Topo do site como um prompt: `cd/ ~/blog $▍` mostra onde você está, e os links são os
- * lugares pra onde dá pra ir. A página atual ganha sublinhado na cor da tinta.
+ * lugares pra onde dá pra ir. A página atual fica circulada à caneta, e o hover desenha o círculo.
  */
 export function SiteNav({ locale, copy }: { locale: Locale; copy: NavCopy }) {
 	const path = stripLocale(usePathname() ?? "/");
@@ -25,7 +25,6 @@ export function SiteNav({ locale, copy }: { locale: Locale; copy: NavCopy }) {
 		{ href: "/projetos", label: copy.projects, match: "projetos" },
 		{ href: "/lab", label: copy.lab, match: "lab" },
 		{ href: "/blog", label: copy.blog, match: "blog" },
-		{ href: "/cv", label: copy.cv, match: "cv" },
 	];
 
 	return (
@@ -54,10 +53,18 @@ export function SiteNav({ locale, copy }: { locale: Locale; copy: NavCopy }) {
 							<li key={l.href}>
 								<Link
 									aria-current={current ? "page" : undefined}
-									className="block whitespace-nowrap rounded-md px-2 py-1 underline-offset-[6px] outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:decoration-brand"
+									className="relative block whitespace-nowrap rounded-md px-2 py-1 outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand aria-[current=page]:text-foreground"
 									href={localePath(locale, l.href)}
 								>
 									{l.label}
+									<svg
+										aria-hidden="true"
+										className="nav-circle pen-stroke pointer-events-none absolute inset-0 size-full overflow-visible text-foreground"
+										preserveAspectRatio="none"
+										viewBox="0 0 100 40"
+									>
+										<path d={scribblePaths.circle} pathLength={1} />
+									</svg>
 								</Link>
 							</li>
 						);

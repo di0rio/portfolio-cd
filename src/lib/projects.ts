@@ -7,7 +7,16 @@ export type Project = {
 	slug: string;
 	name: string;
 	/** Chave da descrição curta da home (`t.app.projects`) e do estudo de caso (`t.app.projetos`). */
-	key: "cdui" | "converter" | "cdai" | "sentinel" | "hub" | "fin";
+	key:
+		| "cdui"
+		| "converter"
+		| "cdai"
+		| "sentinel"
+		| "facet"
+		| "bruinar"
+		| "visual"
+		| "hub"
+		| "fin";
 	/** Tecnologias principais: chips na home e no estudo de caso, texto corrido no /cv. */
 	stack: readonly string[];
 	live?: string;
@@ -52,6 +61,35 @@ export const projects: readonly Project[] = [
 		key: "sentinel",
 		stack: ["Go", "YAML"],
 		repo: "https://github.com/di0rio/sentinel-forge",
+	},
+	{
+		slug: "facet",
+		name: "facet",
+		key: "facet",
+		stack: ["Rust", "Tauri", "React", "TypeScript", "ACP"],
+		live: "https://facet.di0rio.dev",
+		repo: "https://github.com/di0rio/facet",
+	},
+	{
+		slug: "bruinar",
+		name: "bruinar",
+		key: "bruinar",
+		stack: [
+			"GitHub Actions",
+			"Claude Code",
+			"Next.js",
+			"Tailwind v4",
+			"Motion",
+		],
+		live: "https://bruinar.di0rio.dev",
+		repo: "https://github.com/di0rio/bruinar-landing",
+	},
+	{
+		slug: "visual-identity",
+		name: "visual-identity",
+		key: "visual",
+		stack: ["Python", "SVG", "CairoSVG", "Pillow"],
+		repo: "https://github.com/di0rio/visual-identity",
 	},
 	// Repositórios privados: sem live nem repo. O hub é projeto pessoal em cima da API da Loopvet.
 	{

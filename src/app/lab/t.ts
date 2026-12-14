@@ -4,8 +4,26 @@ export default {
 		pt: "minha bancada. cada peça aqui é um experimento que você pode mexer, e o código embaixo de cada uma é o painel: arraste os números pra mudar. copie os que gostar.",
 		en: "my workbench. every piece here is an experiment you can play with, and the code under each one is the control panel: drag the numbers to change them. copy the ones you like.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: { pt: "arrasta os números!", en: "drag the numbers!" },
 	index: { pt: "peças", en: "pieces" },
 	teaches: { pt: "aprende:", en: "teaches:" },
+	// Notinha à mão em cima de cada palco: o que fazer, sem ler a descrição inteira.
+	hints: {
+		avatar: { pt: "aperta e solta", en: "press and let go" },
+		combine: {
+			pt: "arrasta o boneco pro botão",
+			en: "drag me onto the button",
+		},
+		hold: { pt: "segura até encher", en: "hold until it fills" },
+		cartoon: { pt: "aperta, ele afunda", en: "press it, it sinks" },
+		confetti: { pt: "clica em qualquer lugar", en: "click anywhere" },
+		easing: { pt: "puxa as bolinhas", en: "pull the dots" },
+		stagger: { pt: "mexe no atraso", en: "play with the delay" },
+		rubber: { pt: "puxa pra longe", en: "pull it away" },
+		instant: { pt: "liga a pré-carga", en: "turn on preload" },
+		achievement: { pt: "aperta o play", en: "hit play" },
+	},
 	avatar: {
 		title: { pt: "o boneco", en: "the toy" },
 		desc: {

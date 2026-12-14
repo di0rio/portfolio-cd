@@ -19,7 +19,7 @@ export default async function Conquistas() {
 
 	return (
 		<>
-			<PageHeader intro={copy.intro} title={copy.title} />
+			<PageHeader intro={copy.intro} note={copy.note} title={copy.title} />
 			<AchievementWall
 				copy={copy}
 				items={achievements.map((a) => ({

@@ -26,7 +26,7 @@ export default async function Projects() {
 
 	return (
 		<>
-			<PageHeader intro={copy.intro} title={copy.title} />
+			<PageHeader intro={copy.intro} note={copy.note} title={copy.title} />
 			<ul className="flex flex-col gap-10">
 				{projects.map((p) => {
 					const image = projectImage(p.slug);
@@ -75,7 +75,7 @@ export default async function Projects() {
 							<div className="min-w-0">
 								<h2 className="flex flex-wrap items-baseline gap-x-2">
 									<Link
-										className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand group-hover/card:decoration-brand"
+										className="underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 										href={href}
 									>
 										{p.name}

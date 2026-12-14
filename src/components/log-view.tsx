@@ -163,7 +163,7 @@ function LogContent({
 					)}
 					{(dia || tag) && interactive && (
 						<button
-							className="rounded-sm text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 outline-none transition-[text-decoration-color] duration-150 hover:decoration-brand focus-visible:ring-2 focus-visible:ring-brand"
+							className="rounded-sm text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 outline-none hand-link focus-visible:ring-2 focus-visible:ring-brand"
 							onClick={onClear}
 							type="button"
 						>

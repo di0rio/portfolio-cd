@@ -64,20 +64,6 @@ export default {
 		hint: { pt: "psst: digita", en: "psst: type" },
 		social: { pt: "Redes", en: "Social" },
 	},
-	runner: {
-		label: {
-			pt: "joguinho: clica ou aperta espaço pra pular",
-			en: "mini game: click or press space to jump",
-		},
-		idle: {
-			pt: "clica aqui e aperta espaço pra correr",
-			en: "click here and press space to run",
-		},
-		// Sem {variáveis}: mensagem com variável vira função, e função não atravessa pro client component.
-		hit: { pt: "bateu no", en: "hit the" },
-		again: { pt: "pts · de novo?", en: "pts · again?" },
-		best: { pt: "recorde", en: "best" },
-	},
 	egg: {
 		title: { pt: "comandos", en: "commands" },
 		intro: {

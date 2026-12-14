@@ -8,6 +8,11 @@ export default {
 		pt: "Tem coisa escondida pelo site. Quando você acha, ela fica registrada aqui.",
 		en: "There's stuff hidden around the site. When you find it, it gets logged here.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: {
+		pt: "ficam só no seu navegador",
+		en: "they live only in your browser",
+	},
 	of: { pt: "de", en: "of" },
 	list: { pt: "Lista de conquistas", en: "Achievements list" },
 	locked: { pt: "bloqueada", en: "locked" },
@@ -20,17 +25,6 @@ export default {
 	resetLabel: { pt: "zerar", en: "reset" },
 	resetDone: { pt: "zerado", en: "cleared" },
 	items: {
-		corredor: {
-			name: { pt: "corredor", en: "runner" },
-			desc: {
-				pt: "fez 100 pontos no joguinho do rodapé.",
-				en: "scored 100 points in the footer game.",
-			},
-			hint: {
-				pt: "lá embaixo de toda página tem alguém correndo.",
-				en: "someone is running at the bottom of every page.",
-			},
-		},
 		curioso: {
 			name: { pt: "curioso", en: "curious" },
 			desc: {

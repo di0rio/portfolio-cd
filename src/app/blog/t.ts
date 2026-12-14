@@ -4,6 +4,8 @@ export default {
 		pt: "O que eu construí e o que aprendi fazendo.",
 		en: "What I've built and what I learned building it.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: { pt: "posts e READMEs dos repos", en: "posts and repo READMEs" },
 	empty: {
 		pt: "Ainda não tem texto aqui. Quando eu publicar um projeto com a tag `portfolio`, ele aparece nesta página.",
 		en: "No posts here yet. When I publish a project with the `portfolio` topic, it’ll show up on this page.",

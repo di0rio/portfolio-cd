@@ -13,6 +13,7 @@ import { RubberBench } from "@/components/lab/rubber-bench";
 import { StaggerBench } from "@/components/lab/stagger-bench";
 import { WorkbenchCopy } from "@/components/lab/workbench";
 import { PageHeader } from "@/components/page-header";
+import { scribblePaths } from "@/components/scribble";
 import { alternates, getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,7 +51,7 @@ export default async function Lab() {
 				hint: copy.bench.hint,
 			}}
 		>
-			<PageHeader intro={copy.intro} title={copy.title} />
+			<PageHeader intro={copy.intro} note={copy.note} title={copy.title} />
 
 			{/* Passos compactos no topo: âncoras, sem paginação embaixo. */}
 			<nav aria-label={copy.index}>
@@ -58,7 +59,7 @@ export default async function Lab() {
 					{steps.map((step, i) => (
 						<li key={step.id}>
 							<a
-								className="rounded-sm text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand"
+								className="hand-link rounded-sm text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand"
 								href={`#${step.id}`}
 							>
 								<span className="mr-1.5 font-mono text-[13px] tabular-nums">
@@ -74,6 +75,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.avatar.desc}
 				id="boneco"
+				hint={copy.hints.avatar}
+				n={1}
 				teaches={copy.avatar.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.avatar.title}
@@ -84,6 +87,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.combine.desc}
 				id="juntar"
+				hint={copy.hints.combine}
+				n={2}
 				teaches={copy.combine.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.combine.title}
@@ -101,6 +106,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.hold.benchDesc}
 				id="segurar"
+				hint={copy.hints.hold}
+				n={3}
 				teaches={copy.hold.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.hold.title}
@@ -111,6 +118,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.cartoon.desc}
 				id="cartoon"
+				hint={copy.hints.cartoon}
+				n={4}
 				teaches={copy.cartoon.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.cartoon.title}
@@ -121,6 +130,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.confetti.desc}
 				id="confete"
+				hint={copy.hints.confetti}
+				n={5}
 				teaches={copy.confetti.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.confetti.title}
@@ -131,6 +142,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.easing.desc}
 				id="easing"
+				hint={copy.hints.easing}
+				n={6}
 				teaches={copy.easing.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.easing.title}
@@ -141,6 +154,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.stagger.desc}
 				id="cascata"
+				hint={copy.hints.stagger}
+				n={7}
 				teaches={copy.stagger.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.stagger.title}
@@ -151,6 +166,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.rubber.desc}
 				id="elastico"
+				hint={copy.hints.rubber}
+				n={8}
 				teaches={copy.rubber.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.rubber.title}
@@ -161,6 +178,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.instant.desc}
 				id="paleta-rapida"
+				hint={copy.hints.instant}
+				n={9}
 				teaches={copy.instant.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.instant.title}
@@ -182,6 +201,8 @@ export default async function Lab() {
 			<Experiment
 				desc={copy.achievement.desc}
 				id="conquista"
+				hint={copy.hints.achievement}
+				n={10}
 				teaches={copy.achievement.teaches}
 				teachesLabel={copy.teaches}
 				title={copy.achievement.title}
@@ -212,36 +233,64 @@ export default async function Lab() {
 
 function Experiment({
 	id,
+	n,
 	title,
 	desc,
+	hint,
 	teaches,
 	teachesLabel,
 	children,
 }: {
 	id: string;
+	n: number;
 	title: string;
 	desc: string;
+	hint: string;
 	teaches: string;
 	teachesLabel: string;
 	children: ReactNode;
 }) {
 	return (
 		<section aria-labelledby={id} className="scroll-mt-24">
-			<h2 className="font-medium text-[17px]" id={id}>
+			<h2 className="flex items-baseline gap-3 font-medium text-[17px]" id={id}>
+				{/* Número circulado à caneta, desenhado quando a peça entra na tela (mesmo traço dos rótulos). */}
+				<span className="relative font-mono text-[13px] text-muted-foreground tabular-nums">
+					{String(n).padStart(2, "0")}
+					<svg
+						aria-hidden="true"
+						className="pen-stroke section-rule absolute -inset-x-2 -inset-y-1 h-[calc(100%+0.5rem)] w-[calc(100%+1rem)] overflow-visible"
+						preserveAspectRatio="none"
+						viewBox="0 0 100 40"
+					>
+						<path d={scribblePaths.circle} pathLength={1} />
+					</svg>
+				</span>
 				{title}
 			</h2>
 			<p className="mt-1 max-w-[520px] text-pretty text-muted-foreground text-[15px]">
 				{desc}
 			</p>
-			<p className="mt-1 mb-4 max-w-[520px] text-pretty text-[15px] text-muted-foreground">
-				<span className="font-mono text-[13px] text-muted-foreground">
-					{teachesLabel}
-				</span>{" "}
-				{teaches}
+			{/* O que fazer, escrito à mão e apontando pro palco. */}
+			<p
+				aria-hidden="true"
+				className="mt-2 mr-6 flex items-end justify-end gap-1 font-hand text-[19px] text-muted-foreground leading-none"
+			>
+				<span className="-rotate-2">{hint}</span>
+				<svg
+					aria-hidden="true"
+					className="pen-stroke mb-[-14px] h-6 w-6 shrink-0 overflow-visible"
+					viewBox="0 0 24 26"
+				>
+					<path d="M3 3 C12 4 18 10 18 22 M13 17 L18 22 L22 16" />
+				</svg>
 			</p>
-			<div className="overflow-hidden rounded-xl border bg-card">
+			{/* Palco pontilhado, como tapete de corte; o painel de código cobre os pontos com o fundo liso. */}
+			<div className="cutting-mat mt-3 overflow-hidden rounded-xl border bg-card [&_[data-knobs]]:bg-card">
 				{children}
 			</div>
+			<p className="mt-3 max-w-[520px] text-pretty font-hand text-[19px] text-muted-foreground leading-snug">
+				{teachesLabel} {teaches}
+			</p>
 		</section>
 	);
 }

@@ -22,6 +22,13 @@ export default {
 	// Trechos da bio e do "side" que ganham rabisco de caneta; têm que existir igualzinho no texto acima/abaixo.
 	bioMark: { pt: "motion e design", en: "motion and design" },
 	sideMark: { pt: "reviso bastante", en: "I review a lot" },
+	bioHighlight: { pt: "Loopvet", en: "Loopvet" },
+	// Notinhas à mão na margem da home (components/margin-note.tsx). Voz de rascunho, curtas.
+	notes: {
+		avatar: { pt: "esse aí sou eu", en: "that's me" },
+		links: { pt: "aperta, eles afundam", en: "press them, they sink" },
+		stack: { pt: "o que eu uso no trampo", en: "what I use at work" },
+	},
 	side: {
 		pt: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 		en: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",
@@ -43,6 +50,18 @@ export default {
 		sentinel: {
 			pt: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
 			en: "Reads server logs and flags what looks like an attack. It's where I study security.",
+		},
+		facet: {
+			pt: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+			en: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+		},
+		bruinar: {
+			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+			en: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+		},
+		visual: {
+			pt: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+			en: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
 		},
 		hub: {
 			pt: "A ferramenta que eu uso pra trazer os dados de uma clínica de outro sistema pra Loopvet, conferindo tudo antes de importar.",
@@ -69,6 +88,18 @@ export default {
 			sentinel: {
 				pt: "mil tentativas de login viram um alerta só",
 				en: "a thousand login attempts become a single alert",
+			},
+			facet: {
+				pt: "~1.900 tokens de contexto fixo no Chat, contra ~61.500 no terminal",
+				en: "~1,900 fixed context tokens in Chat, vs ~61,500 in the terminal",
+			},
+			bruinar: {
+				pt: "sem servidor: roda no seu Actions, com o seu plano do Claude",
+				en: "no server: runs in your Actions, on your Claude plan",
+			},
+			visual: {
+				pt: "5 mascotes, todos legíveis em 32 px",
+				en: "5 mascots, all readable at 32 px",
 			},
 			hub: {
 				pt: "de 1 pra até 10 clínicas migradas por dia, em teste",

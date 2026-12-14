@@ -11,6 +11,7 @@ export const translations = {
 				title: "agora",
 				description: "Um recorte do que eu tô construindo e estudando agora. Os projetos em andamento vêm direto do GitHub.",
 				intro: "O que tá ocupando meu tempo e no que eu tô mexendo agora.",
+				note: "vem direto do GitHub",
 				workingTitle: "no que eu tô mexendo",
 				workingEmpty: "não consegui falar com o github agora. tenta de novo daqui a pouco.",
 				caseStudy: "estudo de caso",
@@ -36,6 +37,7 @@ export const translations = {
 			blog: {
 				title: "blog",
 				intro: "O que eu construí e o que aprendi fazendo.",
+				note: "posts e READMEs dos repos",
 				empty: "Ainda não tem texto aqui. Quando eu publicar um projeto com a tag `portfolio`, ele aparece nesta página.",
 				nav: "outros posts",
 				back: "voltar pro blog",
@@ -50,6 +52,7 @@ export const translations = {
 				title: "conquistas",
 				description: "As conquistas escondidas pelo site e quais você já achou.",
 				intro: "Tem coisa escondida pelo site. Quando você acha, ela fica registrada aqui.",
+				note: "ficam só no seu navegador",
 				of: "de",
 				list: "Lista de conquistas",
 				locked: "bloqueada",
@@ -59,11 +62,6 @@ export const translations = {
 				resetLabel: "zerar",
 				resetDone: "zerado",
 				items: {
-					corredor: {
-						name: "corredor",
-						desc: "fez 100 pontos no joguinho do rodapé.",
-						hint: "lá embaixo de toda página tem alguém correndo.",
-					},
 					curioso: {
 						name: "curioso",
 						desc: "digitou o código do Konami.",
@@ -128,6 +126,9 @@ export const translations = {
 					converter: "Conversor de planilhas, dados e imagens que roda inteiro no navegador, sem upload.",
 					cdai: "Agente de código local em que o modelo sugere e o código decide o que pode acontecer.",
 					sentinel: "Motor de detecção de ataques em Go, com regras YAML testadas contra logs de sshd e nginx.",
+					facet: "Cliente desktop em Rust (Tauri) que roda as CLIs oficiais de seis agentes de IA numa interface só, sem chamar as APIs dos modelos.",
+					bruinar: "GitHub App que revisa pull requests com o Claude Code no GitHub Actions do próprio repositório; cada achado precisa de um caso concreto.",
+					visual: "Identidade visual gerada em código: avatar e mascotes em SVG a partir de scripts Python.",
 					hub: "Projeto pessoal pra trazer os dados de clínicas pra Loopvet, conferindo tudo antes de importar.",
 					fin: "Finanças da família via Open Finance, somente leitura: dashboard e avisos no Discord.",
 				},
@@ -189,8 +190,21 @@ export const translations = {
 			lab: {
 				title: "lab",
 				intro: "minha bancada. cada peça aqui é um experimento que você pode mexer, e o código embaixo de cada uma é o painel: arraste os números pra mudar. copie os que gostar.",
+				note: "arrasta os números!",
 				index: "peças",
 				teaches: "aprende:",
+				hints: {
+					avatar: "aperta e solta",
+					combine: "arrasta o boneco pro botão",
+					hold: "segura até encher",
+					cartoon: "aperta, ele afunda",
+					confetti: "clica em qualquer lugar",
+					easing: "puxa as bolinhas",
+					stagger: "mexe no atraso",
+					rubber: "puxa pra longe",
+					instant: "liga a pré-carga",
+					achievement: "aperta o play",
+				},
 				avatar: {
 					title: "o boneco",
 					desc: "o desenho que me representa, como brinquedo. ele olha pro seu ponteiro, amassa quando você aperta e estica quando solta.",
@@ -290,6 +304,7 @@ export const translations = {
 				title: "log",
 				description: "O que mudou no site, organizado direto do histórico de commits.",
 				intro: "Cada mudança que foi parar no código do site.",
+				note: "direto dos commits",
 				empty: "não consegui carregar os commits agora. o histórico completo tá no github.",
 				all: "ver tudo no github",
 				footerLink: "log",
@@ -305,6 +320,7 @@ export const translations = {
 			projetos: {
 				title: "projetos",
 				intro: "Tudo que eu construí e o porquê de cada decisão. Os privados não têm código aberto, mas têm estudo de caso.",
+				note: "os privados também têm estudo de caso",
 				private: "privado",
 				caseStudy: "estudo de caso",
 				back: "projetos",
@@ -326,6 +342,15 @@ export const translations = {
 				sentinel: {
 					intro: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
 				},
+				facet: {
+					intro: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+				},
+				bruinar: {
+					intro: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+				},
+				visual: {
+					intro: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+				},
 				hub: {
 					intro: "O que eu uso pra trazer os dados de uma clínica pra Loopvet. Antes de importar, ele mostra o que ia acontecer sem mexer em nada.",
 				},
@@ -343,6 +368,12 @@ export const translations = {
 			bio: "Sou dev front-end júnior na Loopscape e trabalho na Loopvet, um sistema pra clínica veterinária. O que eu mais curto é motion e design, e o lab aqui do site é onde eu demonstro isso.",
 			bioMark: "motion e design",
 			sideMark: "reviso bastante",
+			bioHighlight: "Loopvet",
+			notes: {
+				avatar: "esse aí sou eu",
+				links: "aperta, eles afundam",
+				stack: "o que eu uso no trampo",
+			},
 			side: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 			projects: {
 				title: "projetos",
@@ -350,6 +381,9 @@ export const translations = {
 				converter: "Converte planilha, imagem e outros arquivos direto no navegador.",
 				cdai: "Um agente de código em que a IA sugere e o próprio programa confere antes de fazer qualquer coisa.",
 				sentinel: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
+				facet: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+				bruinar: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+				visual: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
 				hub: "A ferramenta que eu uso pra trazer os dados de uma clínica de outro sistema pra Loopvet, conferindo tudo antes de importar.",
 				fin: "As finanças lá de casa num painel, com aviso no Discord. Só lê os dados do banco, nunca mexe em dinheiro.",
 				metric: {
@@ -357,6 +391,9 @@ export const translations = {
 					converter: "nenhum arquivo sai do navegador",
 					cdai: "roda 100% no seu computador, com Ollama",
 					sentinel: "mil tentativas de login viram um alerta só",
+					facet: "~1.900 tokens de contexto fixo no Chat, contra ~61.500 no terminal",
+					bruinar: "sem servidor: roda no seu Actions, com o seu plano do Claude",
+					visual: "5 mascotes, todos legíveis em 32 px",
 					hub: "de 1 pra até 10 clínicas migradas por dia, em teste",
 					fin: "350+ testes, e nenhum valor fica salvo",
 				},
@@ -466,13 +503,6 @@ export const translations = {
 					hint: "psst: digita",
 					social: "Redes",
 				},
-				runner: {
-					label: "joguinho: clica ou aperta espaço pra pular",
-					idle: "clica aqui e aperta espaço pra correr",
-					hit: "bateu no",
-					again: "pts · de novo?",
-					best: "recorde",
-				},
 				egg: {
 					title: "comandos",
 					intro: "digita em qualquer lugar da página:",
@@ -488,6 +518,7 @@ export const translations = {
 				title: "now",
 				description: "A quick look at what I’m building and learning right now. Ongoing projects come straight from GitHub.",
 				intro: "What’s taking up my time and what I’m working on right now.",
+				note: "straight from GitHub",
 				workingTitle: "what i'm working on",
 				workingEmpty: "couldn't reach github right now. try again in a bit.",
 				caseStudy: "case study",
@@ -513,6 +544,7 @@ export const translations = {
 			blog: {
 				title: "blog",
 				intro: "What I've built and what I learned building it.",
+				note: "posts and repo READMEs",
 				empty: "No posts here yet. When I publish a project with the `portfolio` topic, it’ll show up on this page.",
 				nav: "other posts",
 				back: "back to blog",
@@ -527,6 +559,7 @@ export const translations = {
 				title: "achievements",
 				description: "The achievements hidden around the site and which ones you've found.",
 				intro: "There's stuff hidden around the site. When you find it, it gets logged here.",
+				note: "they live only in your browser",
 				of: "of",
 				list: "Achievements list",
 				locked: "locked",
@@ -536,11 +569,6 @@ export const translations = {
 				resetLabel: "reset",
 				resetDone: "cleared",
 				items: {
-					corredor: {
-						name: "runner",
-						desc: "scored 100 points in the footer game.",
-						hint: "someone is running at the bottom of every page.",
-					},
 					curioso: {
 						name: "curious",
 						desc: "typed the Konami code.",
@@ -605,6 +633,9 @@ export const translations = {
 					converter: "Spreadsheet, data and image converter that runs entirely in the browser, with no upload.",
 					cdai: "Local coding agent where the model suggests and code decides what can happen.",
 					sentinel: "Attack detection engine in Go, with YAML rules tested against sshd and nginx logs.",
+					facet: "Rust (Tauri) desktop client that runs six AI agents' official CLIs in one interface, without calling the model APIs.",
+					bruinar: "GitHub App that reviews pull requests with Claude Code in the repository's own GitHub Actions; every finding needs a concrete case.",
+					visual: "Visual identity generated in code: avatar and mascots as SVG from Python scripts.",
 					hub: "Personal project for bringing clinic data into Loopvet, checking everything before it imports.",
 					fin: "Family finances via Open Finance, read-only: a dashboard and Discord alerts.",
 				},
@@ -666,8 +697,21 @@ export const translations = {
 			lab: {
 				title: "lab",
 				intro: "my workbench. every piece here is an experiment you can play with, and the code under each one is the control panel: drag the numbers to change them. copy the ones you like.",
+				note: "drag the numbers!",
 				index: "pieces",
 				teaches: "teaches:",
+				hints: {
+					avatar: "press and let go",
+					combine: "drag me onto the button",
+					hold: "hold until it fills",
+					cartoon: "press it, it sinks",
+					confetti: "click anywhere",
+					easing: "pull the dots",
+					stagger: "play with the delay",
+					rubber: "pull it away",
+					instant: "turn on preload",
+					achievement: "hit play",
+				},
 				avatar: {
 					title: "the toy",
 					desc: "the drawing that stands for me, as a toy. it looks at your pointer, squashes when you press and stretches when you let go.",
@@ -767,6 +811,7 @@ export const translations = {
 				title: "log",
 				description: "What’s changed on the site, pulled straight from its commit history.",
 				intro: "Every change that made it into the site's code.",
+				note: "straight from the commits",
 				empty: "couldn't load the commits right now. the full history is on github.",
 				all: "see everything on github",
 				footerLink: "log",
@@ -782,6 +827,7 @@ export const translations = {
 			projetos: {
 				title: "projects",
 				intro: "Everything I've built and why I made each call. The private ones don't have public code, but they do have a case study.",
+				note: "the private ones get a case study too",
 				private: "private",
 				caseStudy: "case study",
 				back: "projects",
@@ -803,6 +849,15 @@ export const translations = {
 				sentinel: {
 					intro: "Reads server logs and flags what looks like an attack. It's where I study security.",
 				},
+				facet: {
+					intro: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+				},
+				bruinar: {
+					intro: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+				},
+				visual: {
+					intro: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
+				},
 				hub: {
 					intro: "What I use to bring a clinic's data into Loopvet. Before importing, it shows what would happen without touching anything.",
 				},
@@ -820,6 +875,12 @@ export const translations = {
 			bio: "I'm a junior front-end dev at Loopscape, working on Loopvet, a system for veterinary clinics. What I enjoy most is motion and design, and the lab on this site is where I show that.",
 			bioMark: "motion and design",
 			sideMark: "I review a lot",
+			bioHighlight: "Loopvet",
+			notes: {
+				avatar: "that's me",
+				links: "press them, they sink",
+				stack: "what I use at work",
+			},
 			side: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",
 			projects: {
 				title: "projects",
@@ -827,6 +888,9 @@ export const translations = {
 				converter: "Converts spreadsheets, images and other files right in your browser.",
 				cdai: "A coding agent where the AI suggests and the program itself checks before doing anything.",
 				sentinel: "Reads server logs and flags what looks like an attack. It's where I study security.",
+				facet: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+				bruinar: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+				visual: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
 				hub: "The tool I use to bring a clinic's data from another system into Loopvet, checking everything before it imports.",
 				fin: "Our household finances in one dashboard, with alerts on Discord. It only reads bank data and never moves money.",
 				metric: {
@@ -834,6 +898,9 @@ export const translations = {
 					converter: "no file ever leaves the browser",
 					cdai: "runs 100% on your computer, with Ollama",
 					sentinel: "a thousand login attempts become a single alert",
+					facet: "~1,900 fixed context tokens in Chat, vs ~61,500 in the terminal",
+					bruinar: "no server: runs in your Actions, on your Claude plan",
+					visual: "5 mascots, all readable at 32 px",
 					hub: "from 1 to up to 10 clinics migrated a day, in testing",
 					fin: "350+ tests, and no amount is ever stored",
 				},
@@ -942,13 +1009,6 @@ export const translations = {
 					made: "made by cauã.",
 					hint: "psst: type",
 					social: "Social",
-				},
-				runner: {
-					label: "mini game: click or press space to jump",
-					idle: "click here and press space to run",
-					hit: "hit the",
-					again: "pts · again?",
-					best: "best",
 				},
 				egg: {
 					title: "commands",

@@ -5,6 +5,11 @@ export default {
 		pt: "Tudo que eu construí e o porquê de cada decisão. Os privados não têm código aberto, mas têm estudo de caso.",
 		en: "Everything I've built and why I made each call. The private ones don't have public code, but they do have a case study.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: {
+		pt: "os privados também têm estudo de caso",
+		en: "the private ones get a case study too",
+	},
 	private: { pt: "privado", en: "private" },
 	caseStudy: { pt: "estudo de caso", en: "case study" },
 	back: { pt: "projetos", en: "projects" },
@@ -40,6 +45,27 @@ export default {
 		intro: {
 			pt: "Lê log de servidor e avisa quando parece ataque. É onde eu estudo segurança.",
 			en: "Reads server logs and flags what looks like an attack. It's where I study security.",
+		},
+	},
+
+	facet: {
+		intro: {
+			pt: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
+			en: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
+		},
+	},
+
+	bruinar: {
+		intro: {
+			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
+			en: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
+		},
+	},
+
+	visual: {
+		intro: {
+			pt: "Meu avatar e uma família de mascotes desenhados em código: cada bicho é um bloco de código Python que escreve um SVG.",
+			en: "My avatar and a family of mascots drawn in code: each animal is a block of Python code that writes an SVG.",
 		},
 	},
 

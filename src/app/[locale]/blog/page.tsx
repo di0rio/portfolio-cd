@@ -1,6 +1,5 @@
 import { ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, ViewTransition } from "react";
 import { IndexDate, IndexList } from "@/components/index-list";
@@ -29,18 +28,7 @@ export default async function Blog() {
 
 	return (
 		<>
-			{/* Como o changelog do Notion: o desenho ao lado do título, solto, sem moldura de adesivo. */}
-			<div className="relative">
-				<PageHeader intro={copy.intro} title={copy.title} />
-				<Image
-					alt=""
-					className="absolute top-0 right-0 size-18 -rotate-3 max-sm:hidden dark:invert"
-					height={72}
-					src="/avatar-cartoon.svg"
-					unoptimized
-					width={72}
-				/>
-			</div>
+			<PageHeader intro={copy.intro} note={copy.note} title={copy.title} />
 
 			{posts.length === 0 ? (
 				<p className="text-muted-foreground">{copy.empty}</p>
@@ -64,7 +52,7 @@ export default async function Blog() {
 											name={`post-title-${post.slug}`}
 											share="morph"
 										>
-											<span className="font-medium underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
+											<span className="font-medium hand-link">
 												{post.title}
 											</span>
 										</ViewTransition>
