@@ -22,6 +22,13 @@ export default {
 	// Trechos da bio e do "side" que ganham rabisco de caneta; têm que existir igualzinho no texto acima/abaixo.
 	bioMark: { pt: "motion e design", en: "motion and design" },
 	sideMark: { pt: "reviso bastante", en: "I review a lot" },
+	bioHighlight: { pt: "Loopvet", en: "Loopvet" },
+	// Notinhas à mão na margem da home (components/margin-note.tsx). Voz de rascunho, curtas.
+	notes: {
+		avatar: { pt: "esse aí sou eu", en: "that's me" },
+		links: { pt: "aperta, eles afundam", en: "press them, they sink" },
+		stack: { pt: "o que eu uso no trampo", en: "what I use at work" },
+	},
 	side: {
 		pt: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 		en: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",

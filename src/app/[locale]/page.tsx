@@ -5,8 +5,9 @@ import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
 import { IndexDate, IndexList } from "@/components/index-list";
 import { HoldToConfirm } from "@/components/lab/hold-to-confirm";
+import { MarginNote } from "@/components/margin-note";
 import { ProjectMetric } from "@/components/project-metric";
-import { withScribble } from "@/components/scribble";
+import { withScribbles } from "@/components/scribble";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
 import { localePath } from "@/i18n/path";
@@ -44,7 +45,10 @@ export default async function Home() {
 		<>
 			{/* Quem é: o cartoon como adesivo + nome e cargo, pequeno e direto.
           O fundo no <img> tapa a fresta clara que o antialias da rotação deixa entre borda e imagem. */}
-			<section className="flex items-center gap-4">
+			<section className="relative flex items-center gap-4">
+				<MarginNote className="top-0" side="left">
+					{copy.notes.avatar}
+				</MarginNote>
 				<div className="relative shrink-0">
 					{/* Avatar e "sombra" giram juntos num wrapper. A sombra é um bloco na cor da marca atrás, não box-shadow:
 					    box-shadow não pinta embaixo da própria borda, e a borda girada (suavizada) deixava ver o fundo
@@ -97,15 +101,23 @@ export default async function Home() {
 			<Section id="hoje" title={copy.today}>
 				<div className="flex flex-col gap-3">
 					<p className="text-pretty">
-						{withScribble(copy.bio, copy.bioMark, "circle")}
+						{withScribbles(copy.bio, [
+							{ text: copy.bioHighlight, kind: "highlight", delay: 400 },
+							{ text: copy.bioMark, kind: "circle" },
+						])}
 					</p>
 					<p className="text-pretty">
-						{withScribble(copy.side, copy.sideMark, "underline", 1300)}
+						{withScribbles(copy.side, [
+							{ text: copy.sideMark, kind: "underline", delay: 1300 },
+						])}
 					</p>
 				</div>
 				{/* Freela fica só no rodapé: com emprego fixo, anúncio no topo passa o recado errado. */}
-				<div className="mt-6">
-					<ContactLinks labels={nav} locale={locale} />
+				<div className="relative mt-6 w-fit">
+					<ContactLinks labels={nav} />
+					<MarginNote className="-top-1" delay={2000} side="right">
+						{copy.notes.links}
+					</MarginNote>
 				</div>
 			</Section>
 
@@ -118,7 +130,7 @@ export default async function Home() {
 						·
 					</span>
 					<a
-						className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand"
+						className="underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 						href={site.company.url}
 						rel="noopener noreferrer"
 						target="_blank"
@@ -143,11 +155,15 @@ export default async function Home() {
 						</li>
 					))}
 				</ul>
-				<StackList
-					className="mt-4"
-					items={site.company.stack}
-					label={copy.experience.highlights.stack}
-				/>
+				<div className="relative mt-4">
+					<StackList
+						items={site.company.stack}
+						label={copy.experience.highlights.stack}
+					/>
+					<MarginNote className="top-0" delay={600} side="right">
+						{copy.notes.stack}
+					</MarginNote>
+				</div>
 			</Section>
 
 			<Section
@@ -174,7 +190,7 @@ export default async function Home() {
 						<li className="group/item" key={p.key}>
 							<p className="flex items-baseline justify-between gap-4">
 								<Link
-									className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand"
+									className="underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 									href={localePath(locale, `/projetos/${p.slug}`)}
 								>
 									{p.name}
@@ -212,7 +228,7 @@ export default async function Home() {
 						})}{" "}
 						·{" "}
 						<a
-							className="underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand"
+							className="underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 							href={`https://github.com/${site.github}`}
 							rel="noopener"
 							target="_blank"
@@ -282,8 +298,8 @@ export default async function Home() {
 									href={localePath(locale, `/blog/${post.slug}`)}
 								>
 									<IndexDate date={post.date} />
-									<span className="min-w-0 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-150 ease-[ease] group-hover:decoration-brand group-focus-visible:decoration-brand">
-										{post.title}
+									<span className="min-w-0">
+										<span className="hand-link">{post.title}</span>
 									</span>
 									<ArrowRightIcon
 										aria-hidden="true"

@@ -16,6 +16,7 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-sans);
 	--font-mono: var(--font-mono);
+	--font-hand: var(--font-hand);
 	--animate-caret-blink: 1s ease-out infinite caret-blink;
 	--font-heading: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);
@@ -232,6 +233,8 @@
 :root {
 	--background: #f5f5f5;
 	--card: #fafafa;
+	/* Traço de caneta dos links (.hand-link). Fundo de imagem não herda currentColor, então vai uma cor por tema. */
+	--hand-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C20 2 35 7 55 4 S85 3 99 5' fill='none' stroke='%23262626' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 	--popover: #fafafa;
 	/* Sem cor de destaque: a "marca" é a própria tinta do texto. Como o .dark fica no <html>,
 	   o var() resolve lá e segue o tema sozinho (tinta no claro, giz no escuro). */
@@ -294,6 +297,7 @@
 .dark {
 	--background: #1c1c1c;
 	--card: #222222;
+	--hand-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C20 2 35 7 55 4 S85 3 99 5' fill='none' stroke='%23f5f5f5' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 	--popover: #222222;
 	--heat-0: #2a2a2a;
 	--heat-1: rgb(245 245 245 / 0.22);
@@ -663,44 +667,145 @@ html[data-pending] main {
 	}
 }
 
-/* Rodapé brincável (site-shell/footer-runner.tsx): traço de caneta nas peças da cena e perninhas do cartoon. */
-.doodle {
+/* Marca-texto (Scribble mark="highlight"): faixa torta atrás da palavra, passada da esquerda pra direita uma vez. */
+.marker {
+	position: relative;
+	z-index: 0;
+	white-space: nowrap;
+}
+.marker::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0.18em -0.18em 0.04em -0.14em;
+	border-radius: 2px 6px 3px 5px;
+	background: --alpha(var(--foreground) / 11%);
+	transform: skewX(-8deg) rotate(-1deg);
+	transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.marker::before {
+		scale: 0 1;
+		animation: marker-swipe 700ms var(--cd-ease-out) var(--delay, 400ms)
+			forwards;
+	}
+}
+@keyframes marker-swipe {
+	to {
+		scale: 1 1;
+	}
+}
+
+/* Traço de caneta compartilhado: menu (círculo), rótulo de seção e setinha das notas de margem. */
+.pen-stroke path,
+.margin-note path {
 	fill: none;
-	stroke: --alpha(var(--foreground) / 55%);
+	stroke: currentColor;
 	stroke-width: 1.5px;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 	vector-effect: non-scaling-stroke;
 }
-.runner-leg {
-	position: absolute;
-	bottom: -1px;
-	width: 2px;
-	height: 9px;
-	border-radius: 1px;
-	background: var(--foreground);
-	transform-origin: top center;
+
+/* Rótulo de seção: traço curto embaixo, desenhado quando a seção entra na tela (ou já pronto, sem suporte). */
+.section-rule path {
+	stroke: --alpha(var(--foreground) / 45%);
 }
-.runner > img {
-	margin-bottom: 7px;
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.section-rule path {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+			animation: scribble-draw linear both;
+			animation-timeline: view();
+			animation-range: entry 40% cover 25%;
+		}
+	}
+}
+
+/* Menu: o círculo se desenha em volta do item no hover e fica na página atual. */
+.nav-circle path {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+}
+a[aria-current="page"] > .nav-circle path {
+	stroke-dashoffset: 0;
+}
+/* Só com ponteiro de verdade: no toque o :hover gruda depois do tap. */
+@media (hover: hover) {
+	a:hover > .nav-circle path {
+		stroke-dashoffset: 0;
+	}
 }
 @media (prefers-reduced-motion: no-preference) {
-	.runner.is-running .runner-leg {
-		animation: runner-step 220ms linear infinite alternate;
-	}
-	.runner.is-running .runner-leg:last-child {
-		animation-direction: alternate-reverse;
-	}
-	/* No ar as pernas param abertas, como quem pulou de verdade. */
-	.runner[data-air] .runner-leg {
-		animation-play-state: paused;
+	.nav-circle path {
+		transition: stroke-dashoffset 450ms var(--cd-ease-out);
 	}
 }
-@keyframes runner-step {
+
+/* Na impressão (CV em PDF) não tem rolagem pra disparar a timeline: o traço sai pronto. */
+@media print {
+	.section-rule path {
+		animation: none;
+		stroke-dashoffset: 0;
+	}
+}
+
+/* Link de texto (.hand-link e links do markdown, menos o "#" de âncora): no hover o sublinhado reto some e um traço de caneta
+   passa da esquerda pra direita. box-decoration-break: clone repete o traço em cada linha de um link quebrado. */
+.hand-link,
+.markdown a:not(.anchor) {
+	background: var(--hand-line) no-repeat left 100% / 0% 0.45em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+@media (hover: hover) {
+	.hand-link:hover,
+	/* Linha inteira clicável (índices, cards): o traço segue o hover do grupo. */
+	:is(.group, .group\/card):hover .hand-link,
+	.markdown a:not(.anchor):hover {
+		text-decoration-color: transparent;
+		background-size: 100% 0.45em;
+	}
+}
+.group:focus-visible .hand-link {
+	background-size: 100% 0.45em;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.hand-link,
+	.markdown a:not(.anchor) {
+		transition:
+			background-size 420ms var(--cd-ease-out),
+			text-decoration-color 150ms;
+	}
+}
+
+/* Palco do lab: pontos de tapete de corte. Em background-image pra não brigar com o bg-card de baixo. */
+.cutting-mat {
+	background-image: radial-gradient(
+		--alpha(var(--foreground) / 14%) 0.8px,
+		transparent 1.1px
+	);
+	background-size: 16px 16px;
+}
+
+/* Nota de margem: aparece levemente torta depois que a página assenta. */
+.margin-note {
+	rotate: var(--tilt, -3deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.margin-note {
+		opacity: 0;
+		animation: note-in 500ms var(--cd-ease-out) var(--delay, 1400ms) forwards;
+	}
+}
+@keyframes note-in {
 	from {
-		rotate: 28deg;
+		opacity: 0;
+		translate: 0 4px;
 	}
 	to {
-		rotate: -28deg;
+		opacity: 1;
+		translate: 0 0;
 	}
 }

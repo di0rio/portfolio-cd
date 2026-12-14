@@ -1,14 +1,10 @@
-import { FileTextIcon, MailIcon } from "lucide-react";
-import Link from "next/link";
+import { MailIcon } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmail } from "@/components/copy-email";
 import { Button } from "@/components/ui/button";
-import type { Locale } from "@/i18n/generated";
-import { localePath } from "@/i18n/path";
 import { site } from "@/lib/site";
 
 type Labels = {
-	cv: string;
 	email: string;
 	copyEmail: string;
 	emailCopied: string;
@@ -19,31 +15,14 @@ type ContactLink = {
 	href: string;
 	label: string;
 	icon: React.ReactNode;
-	internal?: boolean;
 	rel?: string;
 	target?: string;
 };
 
-/** Ações de contato (CV, e-mail, LinkedIn, GitHub). O Instagram fica no rodapé; na /freela também tem o formulário. */
-export function ContactLinks({
-	locale,
-	labels,
-	cv = true,
-}: {
-	locale: Locale;
-	labels: Labels;
-	cv?: boolean;
-}) {
+/** Ações de contato (e-mail, LinkedIn, GitHub). CV e Instagram ficam no rodapé; na /freela também tem o formulário. */
+export function ContactLinks({ labels }: { labels: Labels }) {
 	const external = { rel: "noopener", target: "_blank" };
 	const links: ContactLink[] = [];
-	if (cv)
-		links.push({
-			track: "cv",
-			href: localePath(locale, "/cv"),
-			label: labels.cv,
-			icon: <FileTextIcon aria-hidden="true" />,
-			internal: true,
-		});
 	if (site.email)
 		links.push({
 			track: "email",
@@ -71,7 +50,7 @@ export function ContactLinks({
 	return (
 		<div>
 			<ul className="flex flex-wrap gap-2">
-				{links.map(({ track, href, label, icon, internal, ...rest }) => (
+				{links.map(({ track, href, label, icon, ...rest }) => (
 					// E-mail e copiar formam um botão só (borda compartilhada), como um split button.
 					<li className="flex" key={track}>
 						<Button
@@ -81,13 +60,7 @@ export function ContactLinks({
 									: undefined
 							}
 							nativeButton={false}
-							render={
-								internal ? (
-									<Link data-track={track} href={href} />
-								) : (
-									<a data-track={track} href={href} {...rest} />
-								)
-							}
+							render={<a data-track={track} href={href} {...rest} />}
 							size="sm"
 							variant="outline"
 						>

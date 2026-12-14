@@ -5,6 +5,11 @@ export default {
 		pt: "Tudo que eu construí e o porquê de cada decisão. Os privados não têm código aberto, mas têm estudo de caso.",
 		en: "Everything I've built and why I made each call. The private ones don't have public code, but they do have a case study.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: {
+		pt: "os privados também têm estudo de caso",
+		en: "the private ones get a case study too",
+	},
 	private: { pt: "privado", en: "private" },
 	caseStudy: { pt: "estudo de caso", en: "case study" },
 	back: { pt: "projetos", en: "projects" },

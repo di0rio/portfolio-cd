@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const link =
-	"underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand";
+	"underline decoration-muted-foreground/40 underline-offset-4 hand-link";
 // Os estudos de caso que mais falam com quem contrata freela.
 const examples = ["cd-ui", "converter-hub", "sentinel-forge"];
 
@@ -173,7 +173,7 @@ export default async function Freela() {
 					/>
 				</div>
 				<p className="mt-6 mb-3 text-muted-foreground text-sm">{copy.direct}</p>
-				<ContactLinks cv={false} labels={nav} locale={locale} />
+				<ContactLinks labels={nav} />
 			</Section>
 		</>
 	);

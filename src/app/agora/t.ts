@@ -8,6 +8,8 @@ export default {
 		pt: "O que tá ocupando meu tempo e no que eu tô mexendo agora.",
 		en: "What’s taking up my time and what I’m working on right now.",
 	},
+	// Notinha à mão na margem do cabeçalho (PageHeader `note`).
+	note: { pt: "vem direto do GitHub", en: "straight from GitHub" },
 	workingTitle: { pt: "no que eu tô mexendo", en: "what i'm working on" },
 	workingEmpty: {
 		pt: "não consegui falar com o github agora. tenta de novo daqui a pouco.",

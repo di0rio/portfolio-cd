@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const link =
-	"underline decoration-muted-foreground/40 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-brand";
+	"underline decoration-muted-foreground/40 underline-offset-4 hand-link";
 
 export default async function Log() {
 	const { t, dateLocale } = await getT();
@@ -39,7 +39,7 @@ export default async function Log() {
 
 	return (
 		<>
-			<PageHeader intro={copy.intro} title={copy.title} />
+			<PageHeader intro={copy.intro} note={copy.note} title={copy.title} />
 
 			{commits.length === 0 ? (
 				<p className="text-muted-foreground">{copy.empty}</p>

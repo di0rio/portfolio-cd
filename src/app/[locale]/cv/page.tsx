@@ -58,7 +58,7 @@ export default async function Cv() {
 							<li key={c.text}>
 								{c.href ? (
 									<a
-										className="underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-brand"
+										className="underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 										href={c.href}
 									>
 										{c.text}
@@ -117,7 +117,7 @@ export default async function Cv() {
 								{p.stack.join(" · ")}
 							</p>
 							<a
-								className="text-sm underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-brand"
+								className="text-sm underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 								href={projectUrl(p.slug)}
 							>
 								{strip(projectUrl(p.slug))}
@@ -158,7 +158,7 @@ export default async function Cv() {
 									</p>
 								)}
 								<a
-									className="text-sm underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-brand"
+									className="text-sm underline decoration-muted-foreground/40 underline-offset-4 hand-link"
 									href={r.homepage ?? r.url}
 								>
 									{strip(r.homepage ?? r.url)}

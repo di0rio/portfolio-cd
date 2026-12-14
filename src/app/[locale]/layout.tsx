@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+import { Caveat, Ubuntu, Ubuntu_Mono } from "next/font/google";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import "../globals.css";
@@ -13,7 +13,6 @@ import { ConsoleWarning } from "@/components/site-shell/console-warning";
 import { CursorSpin } from "@/components/site-shell/cursor-spin";
 import { EasterEgg } from "@/components/site-shell/easter-egg";
 import { EntryOnce } from "@/components/site-shell/entry-once";
-import { FooterRunner } from "@/components/site-shell/footer-runner";
 import { LocaleSwitch } from "@/components/site-shell/locale-switch";
 import { SiteNav } from "@/components/site-shell/site-nav";
 import { ThemeProvider } from "@/components/site-shell/theme-provider";
@@ -38,6 +37,14 @@ const ubuntuMono = Ubuntu_Mono({
 	subsets: ["latin"],
 	weight: ["400", "700"],
 	variable: "--font-mono",
+});
+// Letra de mão só pras notinhas de margem (components/margin-note.tsx); o resto do site segue em Ubuntu.
+const caveat = Caveat({
+	subsets: ["latin"],
+	weight: ["600"],
+	variable: "--font-hand",
+	// As notas só aparecem em tela larga: sem preload, celular não baixa uma fonte que nunca mostra.
+	preload: false,
 });
 
 export const dynamicParams = false;
@@ -75,6 +82,7 @@ export default async function RootLayout({
 				"h-full antialiased font-sans",
 				ubuntu.variable,
 				ubuntuMono.variable,
+				caveat.variable,
 			)}
 			lang={locale}
 			suppressHydrationWarning
@@ -122,7 +130,6 @@ export default async function RootLayout({
 							</main>
 						</ViewTransition>
 
-						<FooterRunner copy={shell.runner} />
 						<footer className="mx-auto flex w-full max-w-[640px] flex-wrap items-center justify-between gap-4 border-t px-4 py-6 text-muted-foreground text-sm print:hidden">
 							<span className="flex items-center gap-3">
 								{shell.footer.made}
@@ -144,10 +151,12 @@ export default async function RootLayout({
 										["/agora", t.app.agora.footerLink],
 										["/conquistas", t.app.conquistas.title],
 										["/log", t.app.log.footerLink],
+										// Com emprego fixo, o CV não precisa de destaque: fica aqui, junto dos links de canto.
+										["/cv", t.app.cv.title],
 									] as const
 								).map(([path, label]) => (
 									<Link
-										className="underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground hover:decoration-brand"
+										className="underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground hand-link"
 										data-track={path === "/freela" ? "freela" : undefined}
 										href={localePath(locale, path)}
 										key={path}
@@ -156,7 +165,7 @@ export default async function RootLayout({
 									</Link>
 								))}
 								<a
-									className="underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground hover:decoration-brand"
+									className="underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground hand-link"
 									href={skillsSiteUrl(locale)}
 									rel="noopener"
 									target="_blank"
