@@ -13,6 +13,7 @@ import { ConsoleWarning } from "@/components/site-shell/console-warning";
 import { CursorSpin } from "@/components/site-shell/cursor-spin";
 import { EasterEgg } from "@/components/site-shell/easter-egg";
 import { EntryOnce } from "@/components/site-shell/entry-once";
+import { FooterRunner } from "@/components/site-shell/footer-runner";
 import { LocaleSwitch } from "@/components/site-shell/locale-switch";
 import { SiteNav } from "@/components/site-shell/site-nav";
 import { ThemeProvider } from "@/components/site-shell/theme-provider";
@@ -121,6 +122,7 @@ export default async function RootLayout({
 							</main>
 						</ViewTransition>
 
+						<FooterRunner copy={shell.runner} />
 						<footer className="mx-auto flex w-full max-w-[640px] flex-wrap items-center justify-between gap-4 border-t px-4 py-6 text-muted-foreground text-sm print:hidden">
 							<span className="flex items-center gap-3">
 								{shell.footer.made}

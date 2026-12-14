@@ -631,3 +631,76 @@ html[data-pending] main {
 		--stagger: 2;
 	}
 }
+
+/* Rabisco de caneta (components/scribble.tsx): o traço se desenha uma vez com dasharray em pathLength=1.
+   Sem animação (movimento reduzido), ele já aparece pronto. */
+.scribble {
+	position: absolute;
+	pointer-events: none;
+	overflow: visible;
+	color: --alpha(var(--foreground) / 70%);
+}
+.scribble path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.scribble path {
+		stroke-dashoffset: 1;
+		animation: scribble-draw 900ms var(--cd-ease-out) var(--delay, 600ms)
+			forwards;
+	}
+}
+@keyframes scribble-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* Rodapé brincável (site-shell/footer-runner.tsx): traço de caneta nas peças da cena e perninhas do cartoon. */
+.doodle {
+	fill: none;
+	stroke: --alpha(var(--foreground) / 55%);
+	stroke-width: 1.5px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.runner-leg {
+	position: absolute;
+	bottom: -1px;
+	width: 2px;
+	height: 9px;
+	border-radius: 1px;
+	background: var(--foreground);
+	transform-origin: top center;
+}
+.runner > img {
+	margin-bottom: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.runner.is-running .runner-leg {
+		animation: runner-step 220ms linear infinite alternate;
+	}
+	.runner.is-running .runner-leg:last-child {
+		animation-direction: alternate-reverse;
+	}
+	/* No ar as pernas param abertas, como quem pulou de verdade. */
+	.runner[data-air] .runner-leg {
+		animation-play-state: paused;
+	}
+}
+@keyframes runner-step {
+	from {
+		rotate: 28deg;
+	}
+	to {
+		rotate: -28deg;
+	}
+}

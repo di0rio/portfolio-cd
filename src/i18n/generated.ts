@@ -59,6 +59,11 @@ export const translations = {
 				resetLabel: "zerar",
 				resetDone: "zerado",
 				items: {
+					corredor: {
+						name: "corredor",
+						desc: "fez 100 pontos no joguinho do rodapé.",
+						hint: "lá embaixo de toda página tem alguém correndo.",
+					},
 					curioso: {
 						name: "curioso",
 						desc: "digitou o código do Konami.",
@@ -336,6 +341,8 @@ export const translations = {
 			bubble: "salve!",
 			today: "hoje",
 			bio: "Sou dev front-end júnior na Loopscape e trabalho na Loopvet, um sistema pra clínica veterinária. O que eu mais curto é motion e design, e o lab aqui do site é onde eu demonstro isso.",
+			bioMark: "motion e design",
+			sideMark: "reviso bastante",
 			side: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 			projects: {
 				title: "projetos",
@@ -459,6 +466,13 @@ export const translations = {
 					hint: "psst: digita",
 					social: "Redes",
 				},
+				runner: {
+					label: "joguinho: clica ou aperta espaço pra pular",
+					idle: "clica aqui e aperta espaço pra correr",
+					hit: "bateu no",
+					again: "pts · de novo?",
+					best: "recorde",
+				},
 				egg: {
 					title: "comandos",
 					intro: "digita em qualquer lugar da página:",
@@ -522,6 +536,11 @@ export const translations = {
 				resetLabel: "reset",
 				resetDone: "cleared",
 				items: {
+					corredor: {
+						name: "runner",
+						desc: "scored 100 points in the footer game.",
+						hint: "someone is running at the bottom of every page.",
+					},
 					curioso: {
 						name: "curious",
 						desc: "typed the Konami code.",
@@ -799,6 +818,8 @@ export const translations = {
 			bubble: "hey!",
 			today: "today",
 			bio: "I'm a junior front-end dev at Loopscape, working on Loopvet, a system for veterinary clinics. What I enjoy most is motion and design, and the lab on this site is where I show that.",
+			bioMark: "motion and design",
+			sideMark: "I review a lot",
 			side: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",
 			projects: {
 				title: "projects",
@@ -921,6 +942,13 @@ export const translations = {
 					made: "made by cauã.",
 					hint: "psst: type",
 					social: "Social",
+				},
+				runner: {
+					label: "mini game: click or press space to jump",
+					idle: "click here and press space to run",
+					hit: "hit the",
+					again: "pts · again?",
+					best: "best",
 				},
 				egg: {
 					title: "commands",

@@ -19,6 +19,9 @@ export default {
 		pt: "Sou dev front-end júnior na Loopscape e trabalho na Loopvet, um sistema pra clínica veterinária. O que eu mais curto é motion e design, e o lab aqui do site é onde eu demonstro isso.",
 		en: "I'm a junior front-end dev at Loopscape, working on Loopvet, a system for veterinary clinics. What I enjoy most is motion and design, and the lab on this site is where I show that.",
 	},
+	// Trechos da bio e do "side" que ganham rabisco de caneta; têm que existir igualzinho no texto acima/abaixo.
+	bioMark: { pt: "motion e design", en: "motion and design" },
+	sideMark: { pt: "reviso bastante", en: "I review a lot" },
 	side: {
 		pt: "No tempo livre eu toco o cd/ui e o converter-hub e estudo segurança no Sentinel Forge. Uso IA todo dia pra aprender mais rápido, mas tento entender ao máximo o que acontece no código e reviso bastante. Ainda tô aprendendo o que é o ideal.",
 		en: "In my free time I work on cd/ui and converter-hub and study security with Sentinel Forge. I use AI every day to learn faster, but I try hard to understand what's going on in the code and I review a lot. I'm still learning what works best.",

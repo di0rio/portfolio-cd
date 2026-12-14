@@ -6,6 +6,7 @@ import { ContactLinks } from "@/components/contact-links";
 import { IndexDate, IndexList } from "@/components/index-list";
 import { HoldToConfirm } from "@/components/lab/hold-to-confirm";
 import { ProjectMetric } from "@/components/project-metric";
+import { withScribble } from "@/components/scribble";
 import { Section } from "@/components/section";
 import { StackList } from "@/components/stack-list";
 import { localePath } from "@/i18n/path";
@@ -95,8 +96,12 @@ export default async function Home() {
 
 			<Section id="hoje" title={copy.today}>
 				<div className="flex flex-col gap-3">
-					<p className="text-pretty">{copy.bio}</p>
-					<p className="text-pretty">{copy.side}</p>
+					<p className="text-pretty">
+						{withScribble(copy.bio, copy.bioMark, "circle")}
+					</p>
+					<p className="text-pretty">
+						{withScribble(copy.side, copy.sideMark, "underline", 1300)}
+					</p>
 				</div>
 				{/* Freela fica só no rodapé: com emprego fixo, anúncio no topo passa o recado errado. */}
 				<div className="mt-6">
