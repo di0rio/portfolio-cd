@@ -55,6 +55,20 @@ export default {
 		},
 	},
 
+	milon: {
+		intro: {
+			pt: "Roda os testes de projetos com Vitest direto no terminal do editor, com motor em Rust. Os testes e a config ficam como estão.",
+			en: "Runs the tests of Vitest projects right in your editor's terminal, with a Rust engine. Your tests and config stay as they are.",
+		},
+	},
+
+	clipfix: {
+		intro: {
+			pt: "Acha a parte corrompida de um clipe de vídeo e corta fora sem re-encodar. Nasceu dos meus clipes de Valorant que a NVIDIA salvou quebrados.",
+			en: "Finds the corrupted part of a video clip and cuts it off without re-encoding. It came out of my Valorant clips that NVIDIA saved broken.",
+		},
+	},
+
 	bruinar: {
 		intro: {
 			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",

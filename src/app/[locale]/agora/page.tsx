@@ -36,8 +36,8 @@ export default async function Agora() {
 	const study = [copy.study1, copy.study2, copy.study3];
 	const recent = [copy.recent1, copy.recent2, copy.recent3, copy.recent4];
 	const recentLinks = [
-		"https://github.com/luannzin/better-intl/pull/1",
-		"https://github.com/loopscape/blog-nextjs/pull/9",
+		"https://www.npmjs.com/package/milon-cli",
+		"https://github.com/di0rio/clipfix",
 	];
 
 	return (
@@ -144,7 +144,7 @@ export default async function Agora() {
 										rel="noopener noreferrer"
 										target="_blank"
 									>
-										{copy.recentPr}
+										{copy.recentLink}
 									</a>
 								</>
 							)}

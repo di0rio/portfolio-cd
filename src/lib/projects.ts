@@ -13,6 +13,8 @@ export type Project = {
 		| "cdai"
 		| "sentinel"
 		| "facet"
+		| "milon"
+		| "clipfix"
 		| "bruinar"
 		| "visual"
 		| "hub"
@@ -69,6 +71,20 @@ export const projects: readonly Project[] = [
 		stack: ["Rust", "Tauri", "React", "TypeScript", "ACP"],
 		live: "https://facet.di0rio.dev",
 		repo: "https://github.com/di0rio/facet",
+	},
+	{
+		slug: "milon",
+		name: "milon",
+		key: "milon",
+		stack: ["Rust", "Node.js", "Vitest", "npm"],
+		repo: "https://github.com/di0rio/milon",
+	},
+	{
+		slug: "clipfix",
+		name: "clipfix",
+		key: "clipfix",
+		stack: ["Rust", "FFmpeg", "egui"],
+		repo: "https://github.com/di0rio/clipfix",
 	},
 	{
 		slug: "bruinar",
