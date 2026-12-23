@@ -70,4 +70,4 @@ os valores tão em preço de API, que é como o limite do plano é contado. o m�
 
 ## status
 
-v0.15.0, com instalador pra Windows (NSIS/MSI), Linux (AppImage, `.deb`, `.rpm`) e macOS (`.dmg`). o build do macOS não é notarizado, então o Gatekeeper pergunta uma vez na primeira abertura. o CI roda `cargo fmt`, `clippy` e os testes em todo PR.
+v0.26.0, com instalador pra Windows (NSIS/MSI), Linux (AppImage, `.deb`, `.rpm`) e macOS (`.dmg`). o build do macOS não é notarizado, então o Gatekeeper pergunta uma vez na primeira abertura. o CI roda `cargo fmt`, `clippy` e os testes em todo PR.

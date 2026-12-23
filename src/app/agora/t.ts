@@ -35,16 +35,16 @@ export default {
 		en: "what i learned and did lately",
 	},
 	recent1: {
-		pt: "abri um PR no better-intl, a lib de i18n que este site usa.",
-		en: "opened a PR on better-intl, the i18n lib this site uses.",
+		pt: "publiquei o milon no npm, um executor de testes com motor em Rust.",
+		en: "published milon on npm, a test runner with a Rust engine.",
 	},
 	recent2: {
-		pt: "integrei um assistente de escrita no CMS do blog em que eu trabalho.",
-		en: "integrated a writing assistant into the CMS of the blog I work on.",
+		pt: "descobri por que o Instant Replay da NVIDIA quebrava o começo dos meus clipes e fiz o clipfix pra cortar a parte ruim.",
+		en: "found out why NVIDIA's Instant Replay was breaking the start of my clips and made clipfix to cut the bad part off.",
 	},
 	recent3: {
-		pt: "aprendi canonical tags e meta tags de SEO na prática.",
-		en: "learned canonical tags and SEO meta tags in practice.",
+		pt: "mandei PRs pro echo, pro deskline e pro kalli, e os três foram aceitos.",
+		en: "sent PRs to echo, deskline and kalli, and all three got merged.",
 	},
 	recent4: {
 		pt: "aprendi a trabalhar em branches sem encostar na produção. o fluxo de branches do CMS mudou e eu finalmente fiz na prática o que só sabia na teoria.",
@@ -54,7 +54,7 @@ export default {
 		pt: "ainda tô construindo meu próprio senso do que é certo. por enquanto sigo o exemplo do Luan, que tem mais experiência.",
 		en: "I'm still building my own sense of what's right. for now I follow the example of Luan, who has more experience.",
 	},
-	recentPr: { pt: "ver o PR", en: "see the PR" },
+	recentLink: { pt: "ver", en: "see it" },
 	lastUpdated: { pt: "última atualização: {date}", en: "last updated: {date}" },
 	footerLink: { pt: "agora", en: "now" },
 	contribTitle: { pt: "contribuições", en: "contributions" },

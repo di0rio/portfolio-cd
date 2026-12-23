@@ -70,4 +70,4 @@ the values are in API prices, which is how the plan's limit is counted. the meth
 
 ## status
 
-v0.15.0, with installers for Windows (NSIS/MSI), Linux (AppImage, `.deb`, `.rpm`) and macOS (`.dmg`). the macOS build isn't notarized, so Gatekeeper asks once on first launch. CI runs `cargo fmt`, `clippy` and the tests on every PR.
+v0.26.0, with installers for Windows (NSIS/MSI), Linux (AppImage, `.deb`, `.rpm`) and macOS (`.dmg`). the macOS build isn't notarized, so Gatekeeper asks once on first launch. CI runs `cargo fmt`, `clippy` and the tests on every PR.

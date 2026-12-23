@@ -33,6 +33,14 @@ export default {
 			pt: "Cliente desktop em Rust (Tauri) que roda as CLIs oficiais de seis agentes de IA numa interface só, sem chamar as APIs dos modelos.",
 			en: "Rust (Tauri) desktop client that runs six AI agents' official CLIs in one interface, without calling the model APIs.",
 		},
+		milon: {
+			pt: "Executor de testes pra projetos com Vitest: motor em Rust e interface de terminal, publicado no npm.",
+			en: "Test runner for Vitest projects: Rust engine and terminal interface, published on npm.",
+		},
+		clipfix: {
+			pt: "Ferramenta de linha de comando em Rust que acha o trecho corrompido de um vídeo e corta sem re-encodar.",
+			en: "Rust command-line tool that finds the corrupted part of a video and cuts it off without re-encoding.",
+		},
 		bruinar: {
 			pt: "GitHub App que revisa pull requests com o Claude Code no GitHub Actions do próprio repositório; cada achado precisa de um caso concreto.",
 			en: "GitHub App that reviews pull requests with Claude Code in the repository's own GitHub Actions; every finding needs a concrete case.",

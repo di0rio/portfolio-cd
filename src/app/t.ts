@@ -55,6 +55,14 @@ export default {
 			pt: "Claude, Codex, Gemini, Grok, Cursor e OpenCode numa janela só, cada um pela CLI oficial e no plano que você já paga.",
 			en: "Claude, Codex, Gemini, Grok, Cursor and OpenCode in one window, each through its official CLI and on the plan you already pay for.",
 		},
+		milon: {
+			pt: "Roda os testes de projetos com Vitest direto no terminal do editor, com motor em Rust. Os testes e a config ficam como estão.",
+			en: "Runs the tests of Vitest projects right in your editor's terminal, with a Rust engine. Your tests and config stay as they are.",
+		},
+		clipfix: {
+			pt: "Acha a parte corrompida de um clipe de vídeo e corta fora sem re-encodar. Nasceu dos meus clipes de Valorant que a NVIDIA salvou quebrados.",
+			en: "Finds the corrupted part of a video clip and cuts it off without re-encoding. It came out of my Valorant clips that NVIDIA saved broken.",
+		},
 		bruinar: {
 			pt: "Revisor de PR que roda no seu GitHub Actions e só comenta o que consegue provar com um caso concreto.",
 			en: "A PR reviewer that runs in your GitHub Actions and only comments on what it can prove with a concrete case.",
@@ -92,6 +100,14 @@ export default {
 			facet: {
 				pt: "~1.900 tokens de contexto fixo no Chat, contra ~61.500 no terminal",
 				en: "~1,900 fixed context tokens in Chat, vs ~61,500 in the terminal",
+			},
+			milon: {
+				pt: "de 2 a 3 vezes mais rápido que o vitest run na maioria dos projetos medidos",
+				en: "2 to 3 times faster than vitest run on most of the projects measured",
+			},
+			clipfix: {
+				pt: "varre 1 GB de vídeo em ~0,2 s",
+				en: "scans 1 GB of video in ~0.2 s",
 			},
 			bruinar: {
 				pt: "sem servidor: roda no seu Actions, com o seu plano do Claude",
